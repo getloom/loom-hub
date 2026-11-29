@@ -1,7 +1,6 @@
 import type { Post, PostId, PostPatch } from './postsService';
 import { PostsRepo } from '$lib/system/posts/postsRepo';
-import postgres from 'postgres';
-import { defaultPostgresOptions } from '$lib/db/postgres.server';
+import { getSql } from '$lib/db/postgres.server';
 
 export interface Result<T> {
 	ok: true;
@@ -24,7 +23,7 @@ export class PostsService {
 	postsRepo: PostsRepo;
 
 	constructor(postsRepo?: PostsRepo) {
-		this.postsRepo = postsRepo || new PostsRepo(postgres(defaultPostgresOptions));
+		this.postsRepo = postsRepo || new PostsRepo(getSql());
 	}
 
 	async create(

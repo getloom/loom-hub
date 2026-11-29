@@ -3,8 +3,7 @@ import { SiteRepo } from '$lib/system/site/siteRepo';
 import { extractZipToDirectory } from '$lib/system/site/siteExtractor.server';
 import { ZipValidationError } from '$lib/system/site/siteErrors.server';
 import { siteUploadPath } from '$lib/system/site/siteConfig.server';
-import postgres from 'postgres';
-import { defaultPostgresOptions } from '$lib/db/postgres.server';
+import { getSql } from '$lib/db/postgres.server';
 
 export interface Result<T> {
 	ok: true;
@@ -25,7 +24,7 @@ export class SiteService {
 	siteRepo: SiteRepo;
 
 	constructor(siteRepo?: SiteRepo) {
-		this.siteRepo = siteRepo || new SiteRepo(postgres(defaultPostgresOptions));
+		this.siteRepo = siteRepo || new SiteRepo(getSql());
 	}
 
 	async deploy(

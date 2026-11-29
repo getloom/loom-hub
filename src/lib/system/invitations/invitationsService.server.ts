@@ -8,8 +8,7 @@ import {
 } from './invitationsService';
 import { resolveInviteLimit } from './inviteLimit.server';
 import { InvitationRepo } from '$lib/system/invitations/invitationsRepo';
-import postgres from 'postgres';
-import { defaultPostgresOptions } from '$lib/db/postgres.server';
+import { getSql } from '$lib/db/postgres.server';
 import { generateInviteCode } from '$lib/util/crypto.server';
 import { deactivateKeycloakUser } from '$lib/system/admin/keycloakAdmin.server';
 import { SettingsService } from '$lib/system/settings/settingsService.server';
@@ -49,7 +48,7 @@ export class InvitationService {
 		keycloakAdmin?: KeycloakAdminOps,
 		settingsService?: SettingsService
 	) {
-		this.invitationRepo = invitationRepo || new InvitationRepo(postgres(defaultPostgresOptions));
+		this.invitationRepo = invitationRepo || new InvitationRepo(getSql());
 		this.keycloakAdmin = keycloakAdmin || { deactivateUser: deactivateKeycloakUser };
 		this.settingsService = settingsService || new SettingsService();
 	}

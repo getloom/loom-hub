@@ -1,7 +1,6 @@
 import type { User } from './usersService';
 import { UsersRepo } from '$lib/system/users/usersRepo';
-import postgres from 'postgres';
-import { defaultPostgresOptions } from '$lib/db/postgres.server';
+import { getSql } from '$lib/db/postgres.server';
 
 export interface Result<T> {
 	ok: true;
@@ -22,7 +21,7 @@ export class UsersService {
 	usersRepo: UsersRepo;
 
 	constructor(usersRepo?: UsersRepo) {
-		this.usersRepo = usersRepo || new UsersRepo(postgres(defaultPostgresOptions));
+		this.usersRepo = usersRepo || new UsersRepo(getSql());
 	}
 
 	async upsertUser(

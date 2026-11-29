@@ -28,7 +28,24 @@ password = PGPASSWORD or 'password'
 host = PGHOST or 'localhost'
 port = PGPORT or 5432
 idle_timeout = PGIDLE_TIMEOUT
-connect_timeout = PGCONNECT_TIMEOUT`
+connect_timeout = PGCONNECT_TIMEOUT
+max = PGMAX (10 by default if nothing set)
+application_name = PGAPPNAME or 'loom-hub'
+```
+
+## Connection pool
+
+The app uses one pool per process. Get it with `getSql()` from `$lib/db/postgres.server`.
+Do not call `postgres()` in services, and do not call `end()` on the shared pool.
+Changes to pool settings need a restart, including the dev server.
+
+To see the app's connections (deployed hubs use the database `loom_hub`):
+
+```sql
+SELECT application_name, state, count(*), min(backend_start)
+FROM pg_stat_activity
+WHERE datname = 'loom'
+GROUP BY 1, 2;
 ```
 
 ## Creating migrations
