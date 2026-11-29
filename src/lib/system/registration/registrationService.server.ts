@@ -2,8 +2,7 @@ import { InvitationRepo } from '$lib/system/invitations/invitationsRepo';
 import { REDEEMABLE_STATUSES } from '$lib/system/invitations/invitationsService';
 import { resolveInviteLimit } from '$lib/system/invitations/inviteLimit.server';
 import { SettingsService } from '$lib/system/settings/settingsService.server';
-import postgres from 'postgres';
-import { defaultPostgresOptions } from '$lib/db/postgres.server';
+import { getSql } from '$lib/db/postgres.server';
 import {
 	createKeycloakUser,
 	deleteKeycloakUser,
@@ -66,7 +65,7 @@ export class RegistrationService {
 		usersOps?: UsersOps,
 		settingsService?: SettingsService
 	) {
-		this.invitationRepo = invitationRepo || new InvitationRepo(postgres(defaultPostgresOptions));
+		this.invitationRepo = invitationRepo || new InvitationRepo(getSql());
 		this.keycloakAdmin = keycloakAdmin || {
 			createUser: createKeycloakUser,
 			deleteUser: deleteKeycloakUser

@@ -1,7 +1,6 @@
 import type { Setting } from './settingsService';
 import { SettingsRepo } from '$lib/system/settings/settingsRepo';
-import postgres from 'postgres';
-import { defaultPostgresOptions } from '$lib/db/postgres.server';
+import { getSql } from '$lib/db/postgres.server';
 
 export interface Result<T> {
 	ok: true;
@@ -24,7 +23,7 @@ export class SettingsService {
 	settingsRepo: SettingsRepo;
 
 	constructor(settingsRepo?: SettingsRepo) {
-		this.settingsRepo = settingsRepo || new SettingsRepo(postgres(defaultPostgresOptions));
+		this.settingsRepo = settingsRepo || new SettingsRepo(getSql());
 	}
 
 	async listSettings(): Promise<Result<Setting[]> | Error> {

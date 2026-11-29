@@ -34,5 +34,24 @@ export default defineConfig(
 				svelteConfig
 			}
 		}
+	},
+	{
+		files: ['src/**/*.{ts,js,svelte}'],
+		ignores: ['src/lib/db/**'],
+		rules: {
+			'@typescript-eslint/no-restricted-imports': [
+				'error',
+				{
+					paths: [
+						{
+							name: 'postgres',
+							message:
+								'Use getSql() from $lib/db/postgres.server. Each postgres() call creates a new pool.',
+							allowTypeImports: true
+						}
+					]
+				}
+			]
+		}
 	}
 );
