@@ -21,7 +21,7 @@ The Keycloak integration is configured via env vars (see `.env.example`):
 - `OIDC_CLIENTID` / `OIDC_SECRET` — the confidential client's ID and secret
 - `OIDC_SCOPES` — space-separated OIDC scopes to request (defaults to `openid`)
 - `COOKIE_KEYS` — three `__`-delimited, random secrets in order of newest to oldest) used to derive the encryption key for the `kc_session` and `kc_oauth_state` cookies.
-- `KEYCLOAK_ADMIN_CLIENT_ID` / `KEYCLOAK_ADMIN_CLIENT_SECRET` — a service-account client (with the `manage-users` role from `realm-management`) used by registration to create and, if needed, roll back Keycloak users via the Admin API. For local dev, `npm run keycloak:bootstrap` creates this client; see the README.
+- `KEYCLOAK_ADMIN_CLIENT_ID` / `KEYCLOAK_ADMIN_CLIENT_SECRET` — a service-account client (with the `manage-users` role from `realm-management`) used by registration to create and, if needed, roll back Keycloak users via the Admin API. On Keycloak 26.8.2 or later, the client also needs the `kc-admin-api` client scope as a default client scope, in any realm and not only in local dev. For local dev, `npm run keycloak:bootstrap` creates this client; see the README.
 
 `OIDC_DISABLE_PASSWORD` is declared but not yet wired up — the local password flow always stays on regardless of its value.
 

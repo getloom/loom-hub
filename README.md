@@ -43,11 +43,13 @@ docker compose up -d
 2. Copy `.env.example` to `.env` — the defaults already match the seeded client's secret and the admin client the bootstrap creates.
 3. Run `npm run keycloak:bootstrap` once. It configures what account registration (`POST /api/registration`) needs on top of the seeded realm:
    - enables direct access grants on `loom-app`, so a newly-registered user can be logged in immediately
-   - creates the `loom-hub-admin` service-account client (secret from `KEYCLOAK_ADMIN_CLIENT_SECRET`) with the `realm-management` → `manage-users` role
+   - creates the `loom-hub-admin` service-account client (secret from `KEYCLOAK_ADMIN_CLIENT_SECRET`) with the `realm-management` → `manage-users` role and the `kc-admin-api` client scope
    - makes `firstName`/`lastName` optional in the realm's user profile, since registration doesn't collect them
    - adds realm and client roles to the ID token, which is where the app reads roles from (so `founder` sees the admin panel)
 
    Keycloak can take up to a minute on first boot; the script waits for it. It's safe to re-run any time, and you'll need to re-run it after `docker compose down -v`.
+
+   The script requires Keycloak 26.8.2 or later, so run `docker compose pull` first if you already have an older image. After upgrading an existing Keycloak volume, re-run it once.
 
 4. Sign in with the seed account: username `founder`, password `founder` (has the `founder` realm role, used for initial admin testing).
 5. The Keycloak admin console is at `http://localhost:8080` (`admin`/`admin`). To customize the realm name, client, redirect URIs, or seed user, set the corresponding environment variables on the `keycloak` service in `compose.yaml` — see the [getloom/keycloak-dev-container](https://github.com/getloom/keycloak-dev-container) README for the full list. If you change `CLIENT_ID`/`CLIENT_SECRET`, update `OIDC_CLIENTID`/`OIDC_SECRET` in your `.env` to match.

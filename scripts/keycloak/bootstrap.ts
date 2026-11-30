@@ -1,6 +1,7 @@
 // Configures the keycloak-dev realm for loom-hub's registration flow:
 // - enables direct access grants on the app client (password login after registration)
 // - creates/updates the admin service-account client with realm-management/manage-users
+// - assigns the kc-admin-api scope to the admin client (needs Keycloak 26.8.2 or later)
 // - makes firstName/lastName optional in the user profile (registration doesn't collect them)
 // - adds realm/client roles to the ID token (the app reads roles from the ID token at login)
 // Idempotent: safe to re-run at any time, and repairs drift. Local dev only.
@@ -165,6 +166,23 @@ if (mappings.some((role) => role.name === 'manage-users')) {
 	console.log(`- ${adminClientId}: granted realm-management/manage-users`);
 }
 
+// Admin API scope: since Keycloak 26.8.2 the Admin API rejects tokens without it, and
+// custom clients don't get it automatically.
+const adminApiScope = await kc.clientScopes.findOneByName({ name: 'kc-admin-api' });
+if (!adminApiScope?.id) {
+	fail(
+		'client scope "kc-admin-api" not found: Keycloak 26.8.2 or later is required ' +
+			'(run docker compose pull && docker compose up -d)'
+	);
+}
+const defaultScopes = await kc.clients.listDefaultClientScopes({ id: adminClient.id });
+if (defaultScopes.some((scope) => scope.name === 'kc-admin-api')) {
+	console.log(`- ${adminClientId}: already has the kc-admin-api scope`);
+} else {
+	await kc.clients.addDefaultClientScope({ id: adminClient.id, clientScopeId: adminApiScope.id });
+	console.log(`- ${adminClientId}: added the kc-admin-api scope`);
+}
+
 // User profile: Keycloak requires firstName/lastName by default, and users without them
 // get VERIFY_PROFILE on login ("Account is not fully set up"), which blocks passwordLogin().
 const OPTIONAL_PROFILE_ATTRIBUTES = new Set(['firstName', 'lastName']);
@@ -206,7 +224,8 @@ for (const mapper of roleMappers) {
 	console.log(`- roles scope: added "${mapper.name}" to ID token`);
 }
 
-// End-to-end check: the same client_credentials call keycloakAdmin.server.ts makes.
+// End-to-end check: the same client_credentials call keycloakAdmin.server.ts makes,
+// followed by a read-only Admin API request with the resulting token.
 const verify = await fetch(`${baseUrl}/realms/${realmName}/protocol/openid-connect/token`, {
 	method: 'POST',
 	headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -219,6 +238,15 @@ const verify = await fetch(`${baseUrl}/realms/${realmName}/protocol/openid-conne
 if (!verify.ok) {
 	fail(`${adminClientId} client_credentials check returned ${verify.status} ${verify.statusText}`);
 }
-console.log(
-	`verified: ${adminClientId} can obtain an access token. Keycloak is ready for loom-hub.`
-);
+const { access_token } = await verify.json();
+const serviceClient = new KcAdminClient({ baseUrl, realmName });
+serviceClient.setAccessToken(access_token);
+try {
+	await serviceClient.users.find({ realm: realmName, max: 1 });
+} catch (error) {
+	fail(
+		`${adminClientId} was rejected by the Admin API: ` +
+			(error instanceof Error ? error.message : String(error))
+	);
+}
+console.log(`verified: ${adminClientId} can call the Admin API. Keycloak is ready for loom-hub.`);
