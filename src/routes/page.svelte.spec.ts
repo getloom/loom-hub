@@ -72,6 +72,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -88,6 +89,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [post],
 				motd: null,
@@ -103,6 +105,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -118,6 +121,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -135,6 +139,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -150,6 +155,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -168,6 +174,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -191,6 +198,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -229,6 +237,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -250,6 +259,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -270,6 +280,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [post],
 				motd: null,
@@ -287,6 +298,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -307,6 +319,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -333,6 +346,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -361,6 +375,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -382,6 +397,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -404,6 +420,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [post],
 				motd: null,
@@ -421,6 +438,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -444,6 +462,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -465,6 +484,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -503,6 +523,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -524,6 +545,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [post],
 				motd: null,
@@ -549,6 +571,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -564,6 +587,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: motdPost,
@@ -579,6 +603,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: motdPost,
@@ -597,6 +622,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: motdPost,
@@ -616,6 +642,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: motdPost,
@@ -633,6 +660,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -649,6 +677,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -664,6 +693,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -683,6 +713,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -698,6 +729,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -715,6 +747,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -730,6 +763,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -747,6 +781,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -764,6 +799,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -786,6 +822,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -824,6 +861,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -857,6 +895,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -885,6 +924,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -914,6 +954,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -930,6 +971,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -948,6 +990,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: false,
 				posts: [],
 				motd: null,
@@ -965,6 +1008,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,
@@ -989,6 +1033,7 @@ describe('/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				isAdmin: true,
 				posts: [],
 				motd: null,

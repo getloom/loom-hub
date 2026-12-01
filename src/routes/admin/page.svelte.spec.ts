@@ -1,4 +1,4 @@
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import Page from './+page.svelte';
@@ -7,12 +7,15 @@ import type {
 	Redemption
 } from '$lib/system/invitations/invitationsService';
 import type { Setting } from '$lib/system/settings/settingsService';
+import type { BrandingStatus } from '$lib/system/branding/brandingAssets';
 
 const invalidateAll = vi.fn();
 
 vi.mock('$app/navigation', () => ({
 	invalidateAll: () => invalidateAll()
 }));
+
+const noBranding: BrandingStatus = { 'logo.png': null, 'favicon.ico': null };
 
 describe('/admin/+page.svelte', () => {
 	const redemption: Redemption = {
@@ -56,7 +59,15 @@ describe('/admin/+page.svelte', () => {
 
 	it('should render h1', async () => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Admin', isAdmin: true, invitations: [], settings: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Admin',
+				isAdmin: true,
+				invitations: [],
+				settings: [],
+				branding: noBranding
+			}
 		});
 
 		const heading = page.getByRole('heading', { level: 1 });
@@ -65,7 +76,15 @@ describe('/admin/+page.svelte', () => {
 
 	it('shows an empty state when there are no invitations', async () => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Admin', isAdmin: true, invitations: [], settings: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Admin',
+				isAdmin: true,
+				invitations: [],
+				settings: [],
+				branding: noBranding
+			}
 		});
 
 		await expect.element(page.getByText('No invitations found.')).toBeInTheDocument();
@@ -75,10 +94,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -90,10 +111,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -114,10 +137,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedWithoutRedeemerUsername],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -136,10 +161,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation, unlimitedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -151,10 +178,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -165,6 +194,7 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [
@@ -174,7 +204,8 @@ describe('/admin/+page.svelte', () => {
 						redemptions: [{ ...redemption, status: 'revoked' }]
 					}
 				],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -185,10 +216,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [pendingInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -210,10 +243,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [multi],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -227,10 +262,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -244,10 +281,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -274,10 +313,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -301,10 +342,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -320,10 +363,12 @@ describe('/admin/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [acceptedInvitation],
-				settings: []
+				settings: [],
+				branding: noBranding
 			}
 		});
 
@@ -366,10 +411,12 @@ describe('/admin/+page.svelte settings section', () => {
 		const { container } = render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [unknownSetting, limitSetting, cycleSetting]
+				settings: [unknownSetting, limitSetting, cycleSetting],
+				branding: noBranding
 			}
 		});
 
@@ -387,10 +434,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [limitSetting]
+				settings: [limitSetting],
+				branding: noBranding
 			}
 		});
 
@@ -401,10 +450,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [cycleSetting]
+				settings: [cycleSetting],
+				branding: noBranding
 			}
 		});
 
@@ -421,10 +472,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [unknownSetting]
+				settings: [unknownSetting],
+				branding: noBranding
 			}
 		});
 
@@ -435,10 +488,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [limitSetting]
+				settings: [limitSetting],
+				branding: noBranding
 			}
 		});
 
@@ -458,10 +513,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [limitSetting]
+				settings: [limitSetting],
+				branding: noBranding
 			}
 		});
 
@@ -483,10 +540,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [limitSetting]
+				settings: [limitSetting],
+				branding: noBranding
 			}
 		});
 
@@ -513,10 +572,12 @@ describe('/admin/+page.svelte settings section', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Admin',
 				isAdmin: true,
 				invitations: [],
-				settings: [limitSetting]
+				settings: [limitSetting],
+				branding: noBranding
 			}
 		});
 
@@ -525,6 +586,136 @@ describe('/admin/+page.svelte settings section', () => {
 		await page.getByRole('button', { name: 'Save', exact: true }).click();
 
 		await expect.element(page.getByText('Failed to save setting')).toBeInTheDocument();
+		expect(invalidateAll).not.toHaveBeenCalled();
+	});
+});
+
+describe('/admin/+page.svelte branding section', () => {
+	const customBranding: BrandingStatus = {
+		'logo.png': { version: 111, size: 3 },
+		'favicon.ico': { version: 222, size: 3 }
+	};
+
+	function renderBranding(branding: BrandingStatus) {
+		return render(Page, {
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Admin',
+				isAdmin: true,
+				invitations: [],
+				settings: [],
+				branding
+			}
+		});
+	}
+
+	const logoFile = () => new File(['png'], 'my-logo.png', { type: 'image/png' });
+	const uploadButton = () => page.getByRole('button', { name: 'Upload logo' });
+	const resetButton = () => page.getByRole('button', { name: 'Reset logo' });
+	const logoInput = () => page.getByTestId('upload-logo.png');
+
+	beforeEach(() => {
+		invalidateAll.mockReset();
+		vi.stubGlobal('fetch', vi.fn());
+	});
+
+	it('renders both cards with the defaults and reset disabled', async () => {
+		renderBranding(noBranding);
+
+		await expect.element(page.getByText('PNG, up to 1 MB')).toBeInTheDocument();
+		await expect.element(page.getByText('ICO, up to 256 KB')).toBeInTheDocument();
+		await expect.element(page.getByText('No logo uploaded')).toBeInTheDocument();
+		await expect
+			.element(page.getByAltText('Current favicon'))
+			.toHaveAttribute('src', '/branding/favicon.ico?v=default');
+		await expect.element(resetButton()).toBeDisabled();
+		await expect.element(page.getByRole('button', { name: 'Reset favicon' })).toBeDisabled();
+	});
+
+	it('previews custom files by version and enables reset', async () => {
+		renderBranding(customBranding);
+
+		await expect
+			.element(page.getByAltText('Current logo'))
+			.toHaveAttribute('src', '/branding/logo.png?v=111');
+		await expect
+			.element(page.getByAltText('Current favicon'))
+			.toHaveAttribute('src', '/branding/favicon.ico?v=222');
+		await expect.element(resetButton()).not.toBeDisabled();
+	});
+
+	it('uploads a chosen file with PUT, refreshes and clears the input', async () => {
+		vi.mocked(fetch).mockResolvedValue(new Response('{}', { status: 200 }));
+		renderBranding(noBranding);
+
+		await userEvent.upload(logoInput(), logoFile());
+
+		await expect.poll(() => invalidateAll).toHaveBeenCalledTimes(1);
+		expect(fetch).toHaveBeenCalledWith(
+			'/api/admin/branding/logo.png',
+			expect.objectContaining({ method: 'PUT', body: expect.any(FormData) })
+		);
+		const body = vi.mocked(fetch).mock.calls[0][1]?.body as FormData;
+		expect((body.get('file') as File).name).toBe('my-logo.png');
+		await expect.element(logoInput()).toHaveValue('');
+		await expect.element(uploadButton()).not.toBeDisabled();
+	});
+
+	it('disables both buttons of a card while its request is running', async () => {
+		vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
+		renderBranding(customBranding);
+
+		await resetButton().click();
+
+		await expect.element(uploadButton()).toBeDisabled();
+		await expect.element(resetButton()).toBeDisabled();
+		await expect.element(page.getByRole('button', { name: 'Upload favicon' })).not.toBeDisabled();
+	});
+
+	it('resets with DELETE and refreshes', async () => {
+		vi.mocked(fetch).mockResolvedValue(new Response('null', { status: 200 }));
+		renderBranding(customBranding);
+
+		await resetButton().click();
+
+		await expect.poll(() => invalidateAll).toHaveBeenCalledTimes(1);
+		expect(fetch).toHaveBeenCalledWith('/api/admin/branding/logo.png', { method: 'DELETE' });
+	});
+
+	it('shows a string error body and does not refresh', async () => {
+		vi.mocked(fetch).mockResolvedValue(
+			new Response(JSON.stringify('Logo must be a PNG file'), { status: 422 })
+		);
+		renderBranding(noBranding);
+
+		await userEvent.upload(logoInput(), logoFile());
+
+		await expect.element(page.getByText('Logo must be a PNG file')).toBeInTheDocument();
+		await expect.element(logoInput()).toHaveValue('');
+		expect(invalidateAll).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		['an object body', JSON.stringify({ message: 'Forbidden' })],
+		['a non-JSON body', 'Payload Too Large']
+	])('shows a fallback error for %s', async (_name, body) => {
+		vi.mocked(fetch).mockResolvedValue(new Response(body, { status: 413 }));
+		renderBranding(noBranding);
+
+		await userEvent.upload(logoInput(), logoFile());
+
+		await expect.element(page.getByText('Failed to upload file')).toBeInTheDocument();
+		expect(invalidateAll).not.toHaveBeenCalled();
+	});
+
+	it('shows a reset error when the request itself fails', async () => {
+		vi.mocked(fetch).mockRejectedValue(new TypeError('network'));
+		renderBranding(customBranding);
+
+		await resetButton().click();
+
+		await expect.element(page.getByText('Failed to reset file')).toBeInTheDocument();
 		expect(invalidateAll).not.toHaveBeenCalled();
 	});
 });

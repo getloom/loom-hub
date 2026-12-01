@@ -12,7 +12,9 @@ const publicRoutes = [
 	'/auth/keycloak/login',
 	'/auth/keycloak/callback',
 	'/auth/logout',
-	'/api/registration'
+	'/api/registration',
+	'/branding/logo.png',
+	'/branding/favicon.ico'
 ];
 
 export const handle: Handle = async ({ event, resolve }) => {

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { InvitationWithUsernames } from '$lib/system/invitations/invitationsService';
 import type { Setting } from '$lib/system/settings/settingsService';
+import type { BrandingStatus } from '$lib/system/branding/brandingAssets';
 import type { PageServerLoad } from './$types';
 
 const { load } = await import('./+page.server');
@@ -48,6 +49,11 @@ describe('/admin load', () => {
 		updated_at: null
 	};
 
+	const branding: BrandingStatus = {
+		'logo.png': { version: 1, size: 3 },
+		'favicon.ico': null
+	};
+
 	let fetchMock: ReturnType<typeof vi.fn>;
 
 	beforeEach(() => {
@@ -60,23 +66,31 @@ describe('/admin load', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
-	it('returns invitations and settings from both endpoints when authorized', async () => {
+	it('returns invitations, settings and branding when authorized', async () => {
 		fetchMock = mockFetchImpl({
 			'/api/admin': { ok: true, body: [invitation] },
-			'/api/admin/settings': { ok: true, body: [setting] }
+			'/api/admin/settings': { ok: true, body: [setting] },
+			'/api/admin/branding': { ok: true, body: branding }
 		});
 
 		const result = await load(loadEvent(['founder'], fetchMock));
 
-		expect(result).toEqual({ title: 'Admin', invitations: [invitation], settings: [setting] });
+		expect(result).toEqual({
+			title: 'Admin',
+			invitations: [invitation],
+			settings: [setting],
+			branding
+		});
 		expect(fetchMock).toHaveBeenCalledWith('/api/admin');
 		expect(fetchMock).toHaveBeenCalledWith('/api/admin/settings');
+		expect(fetchMock).toHaveBeenCalledWith('/api/admin/branding');
 	});
 
 	it('throws a SvelteKit error with the upstream status when the invitations fetch is not ok', async () => {
 		fetchMock = mockFetchImpl({
 			'/api/admin': { ok: false, status: 500, body: 'Failed to list all invitations' },
-			'/api/admin/settings': { ok: true, body: [setting] }
+			'/api/admin/settings': { ok: true, body: [setting] },
+			'/api/admin/branding': { ok: true, body: branding }
 		});
 
 		await expect(load(loadEvent(['leader'], fetchMock))).rejects.toMatchObject({
@@ -88,12 +102,26 @@ describe('/admin load', () => {
 	it('throws a SvelteKit error with the upstream status when the settings fetch is not ok', async () => {
 		fetchMock = mockFetchImpl({
 			'/api/admin': { ok: true, body: [invitation] },
-			'/api/admin/settings': { ok: false, status: 500, body: 'Failed to list settings' }
+			'/api/admin/settings': { ok: false, status: 500, body: 'Failed to list settings' },
+			'/api/admin/branding': { ok: true, body: branding }
 		});
 
 		await expect(load(loadEvent(['leader'], fetchMock))).rejects.toMatchObject({
 			status: 500,
 			body: { message: 'Failed to list settings' }
+		});
+	});
+
+	it('throws a SvelteKit error with the upstream status when the branding fetch is not ok', async () => {
+		fetchMock = mockFetchImpl({
+			'/api/admin': { ok: true, body: [invitation] },
+			'/api/admin/settings': { ok: true, body: [setting] },
+			'/api/admin/branding': { ok: false, status: 500, body: 'Failed to read branding status' }
+		});
+
+		await expect(load(loadEvent(['leader'], fetchMock))).rejects.toMatchObject({
+			status: 500,
+			body: { message: 'Failed to read branding status' }
 		});
 	});
 });
