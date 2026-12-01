@@ -13,6 +13,7 @@ README.md
 .vscode
 node_modules
 build
+.data
 package
 **/.env
 config.json

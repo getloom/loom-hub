@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { AppBar, AppLayout, NavItem, settings } from 'svelte-ux';
 	import { mdScreen } from '@layerstack/svelte-stores';
+	import BrandLogo from '$lib/components/BrandLogo.svelte';
 	import IconMdiEmailOutline from '~icons/mdi/email-outline';
 	import IconMdiShieldAccountOutline from '~icons/mdi/shield-account-outline';
 	import IconMdiWeb from '~icons/mdi/web';
@@ -51,7 +52,13 @@
 
 		<AppBar head={false} class="bg-primary text-primary-content">
 			<div slot="title" class="ml-2 text-lg font-medium">
-				<a href={resolve('/')}>Loom-Hub</a>
+				<a href={resolve('/')}>
+					{#if data.logoVersion}
+						<BrandLogo version={data.logoVersion} class="h-8 w-auto max-w-48 object-contain" />
+					{:else}
+						Loom-Hub
+					{/if}
+				</a>
 			</div>
 			<div slot="actions">
 				<a href="/auth/logout">Sign out</a>

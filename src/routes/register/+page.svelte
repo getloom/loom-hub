@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { Button, TextField } from 'svelte-ux';
 	import { page } from '$app/state';
+	import BrandLogo from '$lib/components/BrandLogo.svelte';
+
+	let { data } = $props();
 
 	let inviteCodeFromUrl = page.url.searchParams.get('invite_code') ?? '';
 
@@ -47,6 +50,10 @@
 
 <div class="flex min-h-screen items-center justify-center p-6">
 	<div class="w-full max-w-md">
+		<BrandLogo
+			version={data?.logoVersion}
+			class="mx-auto mb-4 max-h-24 w-auto max-w-full object-contain"
+		/>
 		<h1 class="mb-6 text-center text-2xl font-bold">Register</h1>
 
 		<div class="flex flex-col gap-4">

@@ -40,7 +40,13 @@ describe('/invitations/+page.svelte', () => {
 
 	it('should render h1', async () => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		const heading = page.getByRole('heading', { level: 1 });
@@ -49,7 +55,13 @@ describe('/invitations/+page.svelte', () => {
 
 	it('shows an empty state when there are no invitations', async () => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await expect.element(page.getByText('No invitations found.')).toBeInTheDocument();
@@ -59,6 +71,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -71,7 +84,13 @@ describe('/invitations/+page.svelte', () => {
 
 	it('opens a create dialog instead of submitting when Create is clicked', async () => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -83,7 +102,13 @@ describe('/invitations/+page.svelte', () => {
 
 	it('cancel closes the create dialog without creating', async () => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -99,7 +124,13 @@ describe('/invitations/+page.svelte', () => {
 		);
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -115,7 +146,13 @@ describe('/invitations/+page.svelte', () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -132,7 +169,13 @@ describe('/invitations/+page.svelte', () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -147,7 +190,13 @@ describe('/invitations/+page.svelte', () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -163,7 +212,13 @@ describe('/invitations/+page.svelte', () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -184,7 +239,13 @@ describe('/invitations/+page.svelte', () => {
 		);
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -201,7 +262,13 @@ describe('/invitations/+page.svelte', () => {
 		);
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -234,6 +301,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [acceptedInvitation]
@@ -255,6 +323,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [withoutUsername]
@@ -283,6 +352,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [limited, unlimitedInvitation]
@@ -306,7 +376,13 @@ describe('/invitations/+page.svelte', () => {
 		};
 
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [multi] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: [multi]
+			}
 		});
 
 		await expect.element(page.getByText('bob, carol')).toBeInTheDocument();
@@ -315,7 +391,13 @@ describe('/invitations/+page.svelte', () => {
 	it('defaults max uses to 1 in the create dialog and posts it', async () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -330,7 +412,13 @@ describe('/invitations/+page.svelte', () => {
 	it('posts a custom max uses', async () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -345,7 +433,13 @@ describe('/invitations/+page.svelte', () => {
 	it('posts null max_uses when Unlimited is checked and disables the number field', async () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(invitation), { status: 201 }));
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -360,7 +454,13 @@ describe('/invitations/+page.svelte', () => {
 
 	it.each(['0', '-3'])('blocks invalid max uses "%s" client-side', async (value) => {
 		render(Page, {
-			data: { isAuthenticated: true, title: 'Invitations', isAdmin: false, invitations: [] }
+			data: {
+				isAuthenticated: true,
+				logoVersion: null,
+				title: 'Invitations',
+				isAdmin: false,
+				invitations: []
+			}
 		});
 
 		await openCreateModal();
@@ -377,6 +477,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [{ ...acceptedInvitation, status: 'active', max_uses: 3 }]
@@ -392,6 +493,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [{ ...acceptedInvitation, status: 'expired' }]
@@ -407,6 +509,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [acceptedInvitation]
@@ -421,6 +524,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -435,6 +539,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -451,6 +556,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -476,6 +582,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -507,6 +614,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -527,6 +635,7 @@ describe('/invitations/+page.svelte', () => {
 		render(Page, {
 			data: {
 				isAuthenticated: true,
+				logoVersion: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]

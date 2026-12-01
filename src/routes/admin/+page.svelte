@@ -8,6 +8,7 @@
 	} from '$lib/system/invitations/invitationsService';
 	import type { Setting } from '$lib/system/settings/settingsService';
 	import { SETTINGS_FIELD_CONFIG } from '$lib/system/settings/settingsFieldConfig';
+	import { BRANDING_ASSETS, type BrandingFile } from '$lib/system/branding/brandingAssets';
 
 	let { data } = $props();
 	let error = $state<string | null>(null);
@@ -72,6 +73,50 @@
 		} finally {
 			settingsSaving[key] = false;
 		}
+	}
+
+	const brandingFiles = Object.keys(BRANDING_ASSETS) as BrandingFile[];
+	let brandingBusy = $state<Partial<Record<BrandingFile, boolean>>>({});
+	let brandingErrors = $state<Partial<Record<BrandingFile, string>>>({});
+	let brandingInputs = $state<Partial<Record<BrandingFile, HTMLInputElement>>>({});
+
+	async function changeBranding(file: BrandingFile, init: RequestInit, fallbackError: string) {
+		brandingBusy[file] = true;
+		brandingErrors[file] = '';
+
+		try {
+			const response = await fetch(`/api/admin/branding/${file}`, init);
+
+			if (!response.ok) {
+				// The body may also be non-JSON or { message }, e.g. from the body size limit or a 403.
+				const body = await response.json().catch(() => null);
+				brandingErrors[file] = typeof body === 'string' ? body : fallbackError;
+				return;
+			}
+
+			await invalidateAll();
+		} catch {
+			brandingErrors[file] = fallbackError;
+		} finally {
+			brandingBusy[file] = false;
+		}
+	}
+
+	async function uploadBranding(file: BrandingFile, event: Event) {
+		const input = event.currentTarget as HTMLInputElement;
+		const upload = input.files?.[0];
+		if (!upload) return;
+
+		const body = new FormData();
+		body.append('file', upload);
+		await changeBranding(file, { method: 'PUT', body }, 'Failed to upload file');
+
+		// Cleared so that choosing the same file again fires another change event.
+		input.value = '';
+	}
+
+	async function resetBranding(file: BrandingFile) {
+		await changeBranding(file, { method: 'DELETE' }, 'Failed to reset file');
 	}
 
 	function formatDate(value: Date | string | null): string {
@@ -291,6 +336,76 @@
 				>
 					{settingsSaving[setting.key] ? 'Saving...' : 'Save'}
 				</Button>
+			</div>
+		{/each}
+	</div>
+
+	<div class="mb-6 flex items-center justify-between">
+		<h2 class="text-1xl font-bold">Branding</h2>
+	</div>
+
+	<div class="mb-6 grid gap-4 sm:grid-cols-2">
+		{#each brandingFiles as file (file)}
+			{@const asset = BRANDING_ASSETS[file]}
+			{@const custom = data.branding[file]}
+			{@const name = asset.label.toLowerCase()}
+			<div class="flex flex-col gap-3 rounded border border-surface-300 p-4">
+				<div>
+					<h3 class="font-bold">{asset.label}</h3>
+					<p class="text-sm text-surface-content/70">
+						{file.split('.')[1].toUpperCase()}, up to {asset.maxLabel}
+					</p>
+				</div>
+
+				<div class="flex h-24 items-center justify-center">
+					{#if file === 'favicon.ico'}
+						<!-- Without a custom favicon the default arrives via a redirect. -->
+						<img
+							src="/branding/{file}?v={custom?.version ?? 'default'}"
+							alt="Current {name}"
+							class="h-8 w-8 object-contain"
+						/>
+					{:else if custom}
+						<img
+							src="/branding/{file}?v={custom.version}"
+							alt="Current {name}"
+							class="max-h-full max-w-full object-contain"
+						/>
+					{:else}
+						<p class="text-sm text-surface-content/70">No {name} uploaded</p>
+					{/if}
+				</div>
+
+				<input
+					bind:this={brandingInputs[file]}
+					type="file"
+					accept={asset.accept}
+					class="hidden"
+					data-testid="upload-{file}"
+					onchange={(event) => uploadBranding(file, event)}
+					disabled={brandingBusy[file]}
+				/>
+				<div class="flex gap-2">
+					<Button
+						variant="fill"
+						color="primary"
+						disabled={brandingBusy[file]}
+						onclick={() => brandingInputs[file]?.click()}
+					>
+						Upload {name}
+					</Button>
+					<Button
+						variant="outline"
+						disabled={!custom || brandingBusy[file]}
+						onclick={() => resetBranding(file)}
+					>
+						Reset {name}
+					</Button>
+				</div>
+
+				{#if brandingErrors[file]}
+					<p class="text-sm text-red-600">{brandingErrors[file]}</p>
+				{/if}
 			</div>
 		{/each}
 	</div>
