@@ -15,7 +15,13 @@ describe('/signin/+page.svelte', () => {
 
 	it('shows the custom logo when there is one', async () => {
 		render(Page, {
-			data: { title: 'Sign in', isAuthenticated: false, isAdmin: false, logoVersion: 123 }
+			data: {
+				title: 'Sign in',
+				isAuthenticated: false,
+				isAdmin: false,
+				logoVersion: 123,
+				brand: null
+			}
 		});
 
 		await expect
@@ -23,9 +29,31 @@ describe('/signin/+page.svelte', () => {
 			.toHaveAttribute('src', '/branding/logo.png?v=123');
 	});
 
+	it('uses the brand name as the logo alt text when a brand is set', async () => {
+		render(Page, {
+			data: {
+				title: 'Sign in',
+				isAuthenticated: false,
+				isAdmin: false,
+				logoVersion: 123,
+				brand: { name: 'Quiche Pizza', version: 1 }
+			}
+		});
+
+		await expect
+			.element(page.getByAltText('Quiche Pizza'))
+			.toHaveAttribute('src', '/branding/logo.png?v=123');
+	});
+
 	it('shows no logo when there is none', async () => {
 		render(Page, {
-			data: { title: 'Sign in', isAuthenticated: false, isAdmin: false, logoVersion: null }
+			data: {
+				title: 'Sign in',
+				isAuthenticated: false,
+				isAdmin: false,
+				logoVersion: null,
+				brand: null
+			}
 		});
 
 		await expect.element(page.getByRole('heading', { level: 1 })).toBeInTheDocument();

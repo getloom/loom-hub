@@ -11,7 +11,36 @@ A `founder`/`leader` can use the "Branding" section of `/admin` to upload, previ
 
 The format is checked from the file's leading bytes, not its name. Images are not converted or resized, and the uploaded filename is ignored.
 
-The logo replaces the "Loom-Hub" text in the top bar and appears above the headings on `/signin` and `/register`. Browsers cache favicons heavily, so a changed favicon may need a hard reload to show.
+The logo replaces the brand name (or "Loom-Hub" when no brand is set) in the top bar and appears above the headings on `/signin` and `/register`. Browsers cache favicons heavily, so a changed favicon may need a hard reload to show.
+
+## Brand tokens
+
+The "Brand" card at the top of the "Branding" section of `/admin` edits the brand's name, colours and texts. Each colour has a colour picker and a hex field; optional colours have a "Clear" button. Errors show under each field as you type, and the preview shows the light, dark and accent colours with the text colour the hub will use on them.
+
+"Save brand" validates the form and writes `brand.json` (see below). "Reset brand" asks for confirmation, then deletes `brand.json`: the hub returns to its compiled-in purple/orange and "Loom-Hub", and other apps that read the file lose it.
+
+| Field                      | Token           | Required | Format                                                  | Limit     | Used by            |
+| -------------------------- | --------------- | -------- | ------------------------------------------------------- | --------- | ------------------ |
+| Name                       | `name`          | Yes      | Text                                                    | 64 chars  | Hub and other apps |
+| Primary colour             | `primary`       | Yes      | Hex `#rrggbb`                                           |           | Hub and other apps |
+| Primary colour (dark mode) | `primaryDark`   | No       | Hex `#rrggbb`; defaults to the primary colour           |           | Hub and other apps |
+| Accent colour              | `accent`        | No       | Hex `#rrggbb`                                           |           | Hub and other apps |
+| Background (light)         | `bgLight`       | No       | Hex `#rrggbb`                                           |           | Other apps only    |
+| Background (dark)          | `bgDark`        | No       | Hex `#rrggbb`                                           |           | Other apps only    |
+| Font stack                 | `fontStack`     | No       | CSS font-family list: letters, digits, spaces, `,'"._-` | 200 chars | Hub and other apps |
+| Login message              | `loginMessage`  | No       | Text; may contain line breaks                           | 500 chars | Other apps only    |
+| SSO button label           | `ssoLabel`      | No       | Text                                                    | 32 chars  | Other apps only    |
+| Email sender name          | `emailFromName` | No       | Text; no line breaks                                    | 64 chars  | Other apps only    |
+
+Values are trimmed, and an empty value means "not set". Colours are stored lowercase. Control characters are rejected everywhere except line breaks in the login message.
+
+In the hub, a saved brand:
+
+- recolours the top bar, buttons and other `primary`/`secondary` elements, in light and dark mode;
+- sets the body font when a font stack is given;
+- replaces "Hub" in the tab title (`Admin · <name>`), and "Loom-Hub" in the top bar when no logo is uploaded and in the logo's alt text.
+
+The changes apply on the next page load, with no rebuild or restart.
 
 ## Configuration
 
@@ -20,23 +49,75 @@ The logo replaces the "Loom-Hub" text in the top bar and appears above the headi
 
 ## Contract for other consumers
 
-The filenames and URLs below are stable. Both URLs are public, with no sign-in needed.
+The filenames and URLs below are stable. All URLs are public, with no sign-in needed.
 
-| Consumer location | Logo                                     | Favicon                                     |
-| ----------------- | ---------------------------------------- | ------------------------------------------- |
-| Over HTTPS        | `https://hub.<domain>/branding/logo.png` | `https://hub.<domain>/branding/favicon.ico` |
-| Hub droplet host  | `/mnt/loom/core/www/branding/logo.png`   | `/mnt/loom/core/www/branding/favicon.ico`   |
-| nginx container   | `/srv/www/branding/logo.png`             | `/srv/www/branding/favicon.ico`             |
+| Consumer location | Logo                                     | Favicon                                     | Brand tokens                               |
+| ----------------- | ---------------------------------------- | ------------------------------------------- | ------------------------------------------ |
+| Over HTTPS        | `https://hub.<domain>/branding/logo.png` | `https://hub.<domain>/branding/favicon.ico` | `https://hub.<domain>/branding/brand.json` |
+| Hub droplet host  | `/mnt/loom/core/www/branding/logo.png`   | `/mnt/loom/core/www/branding/favicon.ico`   | `/mnt/loom/core/www/branding/brand.json`   |
+| nginx container   | `/srv/www/branding/logo.png`             | `/srv/www/branding/favicon.ico`             | `/srv/www/branding/brand.json`             |
 
 Consumers must handle a missing custom file:
 
-- On disk, the file does not exist.
-- Over HTTPS, the logo returns 404 and the favicon redirects (307) to `/favicon.png`, which is a PNG.
+- On disk, the file does not exist (ENOENT).
+- Over HTTPS, the logo and `brand.json` return 404, and the favicon redirects (307) to `/favicon.png`, which is a PNG.
 
-Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients revalidate on each use.
+Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients revalidate on each use. A matching `If-None-Match` gets a 304.
+
+### brand.json (schema version 1)
+
+```json
+{
+	"schemaVersion": 1,
+	"updatedAt": "2026-12-03T21:00:00.000Z",
+	"tokens": {
+		"name": "Quiche Pizza",
+		"primary": "#8200db",
+		"primaryDark": null,
+		"accent": "#ff6900",
+		"bgLight": null,
+		"bgDark": null,
+		"fontStack": null,
+		"loginMessage": null,
+		"ssoLabel": "Loom",
+		"emailFromName": null
+	},
+	"derived": {
+		"primaryDark": "#8200db",
+		"primaryRgb": "130 0 219",
+		"primaryDarkRgb": "130 0 219",
+		"primaryShades": {
+			"dark": "#6f00ba",
+			"darker": "#5b0099",
+			"darkest": "#480078"
+		},
+		"primaryContent": "#ffffff",
+		"primaryDarkContent": "#ffffff",
+		"accentContent": "#000000"
+	}
+}
+```
+
+- `schemaVersion` is `1`. A breaking change will bump it; consumers must check it and ignore versions they don't know.
+- `updatedAt` is when the brand was last saved, in ISO 8601.
+- Every key under `tokens` is always present. A token that isn't set is `null`, so a shell adapter can use `jq -r '.tokens.loginMessage // empty'`.
+- `derived` is computed by the hub from the tokens, and is recomputed every time the file is served, so consumers never need to compute it themselves:
+  - `primaryDark`: `tokens.primaryDark`, or `tokens.primary` when that is not set.
+  - `primaryRgb`, `primaryDarkRgb`: the same colours as space-separated `r g b`, for `rgb(var(--x))` styles.
+  - `primaryShades`: the primary colour mixed 15%, 30% and 45% toward black.
+  - `primaryContent`, `primaryDarkContent`, `accentContent`: `#ffffff` or `#000000`, whichever has more WCAG contrast on that colour. `accentContent` is `null` when there is no accent.
+  - Apart from `accentContent`, no derived value is ever `null`.
+- The logo and favicon are not listed in the file; use their URLs above.
+- Over HTTPS, `brand.json` is served as `application/json` with `Access-Control-Allow-Origin: *`, so pages on other subdomains can fetch it from the browser.
+- On disk, the file is written atomically (temp file and rename) with mode 0644. It is only ever produced by the `/admin` form; there is no upload.
+
+### theme.css
+
+`https://hub.<domain>/branding/theme.css` is CSS generated from `brand.json` on each request. It is not stored on disk. It sets the Tailwind/layerstack variables that the hub and the loom widgets use (`--color-primary`, `--color-primary-content`, `--color-secondary`, `--font-sans`), for light mode, for dark mode via `prefers-color-scheme` before the page hydrates, and for `<html class="dark">` once svelte-ux has applied it. Its selectors are more specific than the compiled theme's, so it can be linked in any order. It returns 404 when there is no `brand.json`, and uses the same `ETag` as `brand.json`. Other apps should read `brand.json` rather than this file, whose variable names are specific to the hub.
 
 Notes on the production deployment:
 
 - The host and nginx paths assume hub mounts `/mnt/loom/core/www` at `/var/www/html`. Hubs initialized with the older `/var/www:/var/www/html` mount keep the files under `/var/www/branding` on the host instead, off the block volume, and the nginx path does not apply.
 - nginx can read the files but does not serve them publicly today.
 - The core volume is not in droplet backups and is deleted by `destroyHub`.
+- These notes apply to `brand.json` as well: it is written into the same directory as the logo and favicon.

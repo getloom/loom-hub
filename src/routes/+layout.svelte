@@ -11,6 +11,8 @@
 
 	let { data, children } = $props();
 
+	let siteName = $derived(data.brand?.name ?? 'Hub');
+
 	const { showDrawer } = settings();
 
 	$effect(() => {
@@ -19,7 +21,11 @@
 </script>
 
 <svelte:head>
-	<title>{page.data.title ? `${page.data.title} · Hub` : 'Hub'}</title>
+	{#if data.brand}
+		<!-- ?v= changes on every save, so a new brand is fetched on the next navigation. -->
+		<link rel="stylesheet" href="/branding/theme.css?v={data.brand.version}" />
+	{/if}
+	<title>{page.data.title ? `${page.data.title} · ${siteName}` : siteName}</title>
 </svelte:head>
 
 {#if data.isAuthenticated}
@@ -54,9 +60,13 @@
 			<div slot="title" class="ml-2 text-lg font-medium">
 				<a href={resolve('/')}>
 					{#if data.logoVersion}
-						<BrandLogo version={data.logoVersion} class="h-8 w-auto max-w-48 object-contain" />
+						<BrandLogo
+							version={data.logoVersion}
+							alt={data.brand?.name}
+							class="h-8 w-auto max-w-48 object-contain"
+						/>
 					{:else}
-						Loom-Hub
+						{data.brand?.name ?? 'Loom-Hub'}
 					{/if}
 				</a>
 			</div>

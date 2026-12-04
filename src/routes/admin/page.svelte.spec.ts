@@ -66,7 +66,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -83,7 +85,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -99,7 +103,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -116,7 +122,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -142,7 +150,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedWithoutRedeemerUsername],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -166,7 +176,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation, unlimitedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -183,7 +195,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -205,7 +219,9 @@ describe('/admin/+page.svelte', () => {
 					}
 				],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -221,7 +237,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [pendingInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -248,7 +266,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [multi],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -267,7 +287,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -286,7 +308,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -318,7 +342,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -347,7 +373,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -368,7 +396,9 @@ describe('/admin/+page.svelte', () => {
 				isAdmin: true,
 				invitations: [acceptedInvitation],
 				settings: [],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -416,7 +446,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [unknownSetting, limitSetting, cycleSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -439,7 +471,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [limitSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -455,7 +489,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [cycleSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -477,7 +513,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [unknownSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -493,7 +531,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [limitSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -518,7 +558,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [limitSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -545,7 +587,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [limitSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -577,7 +621,9 @@ describe('/admin/+page.svelte settings section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [limitSetting],
-				branding: noBranding
+				branding: noBranding,
+				brand: null,
+				brandError: null
 			}
 		});
 
@@ -605,7 +651,9 @@ describe('/admin/+page.svelte branding section', () => {
 				isAdmin: true,
 				invitations: [],
 				settings: [],
-				branding
+				branding,
+				brand: null,
+				brandError: null
 			}
 		});
 	}
@@ -618,6 +666,15 @@ describe('/admin/+page.svelte branding section', () => {
 	beforeEach(() => {
 		invalidateAll.mockReset();
 		vi.stubGlobal('fetch', vi.fn());
+	});
+
+	it('renders the Brand form in the Branding section', async () => {
+		renderBranding(noBranding);
+
+		await expect
+			.element(page.getByRole('heading', { name: 'Brand', exact: true }))
+			.toBeInTheDocument();
+		await expect.element(page.getByText('Not set: using defaults')).toBeInTheDocument();
 	});
 
 	it('renders both cards with the defaults and reset disabled', async () => {
