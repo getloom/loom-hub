@@ -9,6 +9,7 @@
 	<div class="w-full max-w-md text-center">
 		<BrandLogo
 			version={data?.logoVersion}
+			alt={data?.brand?.name}
 			class="mx-auto mb-4 max-h-24 w-auto max-w-full object-contain"
 		/>
 		<h1 class="mb-6 text-2xl font-bold">Welcome</h1>

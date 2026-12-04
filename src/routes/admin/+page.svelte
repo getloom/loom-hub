@@ -9,6 +9,7 @@
 	import type { Setting } from '$lib/system/settings/settingsService';
 	import { SETTINGS_FIELD_CONFIG } from '$lib/system/settings/settingsFieldConfig';
 	import { BRANDING_ASSETS, type BrandingFile } from '$lib/system/branding/brandingAssets';
+	import BrandTokensForm from '$lib/components/BrandTokensForm.svelte';
 
 	let { data } = $props();
 	let error = $state<string | null>(null);
@@ -343,6 +344,8 @@
 	<div class="mb-6 flex items-center justify-between">
 		<h2 class="text-1xl font-bold">Branding</h2>
 	</div>
+
+	<BrandTokensForm brand={data.brand} loadError={data.brandError} />
 
 	<div class="mb-6 grid gap-4 sm:grid-cols-2">
 		{#each brandingFiles as file (file)}

@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -9,6 +8,7 @@ import {
 	type BrandingStatus
 } from './brandingAssets';
 import { brandingUploadPath } from './brandingConfig.server';
+import { writeFileAtomic } from './brandingFs.server';
 
 export interface Result<T> {
 	ok: true;
@@ -117,21 +117,8 @@ export class BrandingService {
 				return { ok: false, error: `${label} must be ${article} ${format} file`, code: 422 };
 			}
 
-			// Write to a temp file and rename, so readers never see a partial file.
-			// The directory itself is never removed or renamed: it may be a mount point.
-			await fs.mkdir(this.dir, { recursive: true });
-			await fs.chmod(this.dir, 0o755); // nginx and other readers; independent of umask
-			const target = path.join(this.dir, file);
-			const temp = path.join(this.dir, `.${file}.${randomUUID()}.tmp`);
-			try {
-				await fs.writeFile(temp, bytes);
-				await fs.chmod(temp, 0o644);
-				await fs.rename(temp, target);
-			} finally {
-				await fs.rm(temp, { force: true });
-			}
-
-			return { ok: true, data: toAssetStatus(await fs.stat(target)), code: 200 };
+			const stats = await writeFileAtomic(this.dir, file, bytes);
+			return { ok: true, data: toAssetStatus(stats), code: 200 };
 		} catch (error) {
 			log.error(`Error saving ${file}:`, error);
 			return { ok: false, error: `Failed to save ${label.toLowerCase()}`, code: 500 };

@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { InvitationWithUsernames } from '$lib/system/invitations/invitationsService';
 import type { Setting } from '$lib/system/settings/settingsService';
 import type { BrandingStatus } from '$lib/system/branding/brandingAssets';
+import { DEFAULT_BRAND_TOKENS, type BrandDocument } from '$lib/system/branding/brandTokens';
+import { deriveBrand } from '$lib/system/branding/brandDerive';
 import type { PageServerLoad } from './$types';
 
 const { load } = await import('./+page.server');
@@ -17,7 +19,7 @@ function mockFetchImpl(
 	responses: Record<string, { ok: boolean; status?: number; body: unknown }>
 ): ReturnType<typeof vi.fn> {
 	return vi.fn((url: string) => {
-		const response = responses[url];
+		const response = responses[url] ?? { ok: true, body: null };
 		return Promise.resolve({
 			ok: response.ok,
 			status: response.status ?? (response.ok ? 200 : 500),
@@ -54,6 +56,13 @@ describe('/admin load', () => {
 		'favicon.ico': null
 	};
 
+	const brand: BrandDocument = {
+		schemaVersion: 1,
+		updatedAt: '2026-12-03T21:00:00.000Z',
+		tokens: DEFAULT_BRAND_TOKENS,
+		derived: deriveBrand(DEFAULT_BRAND_TOKENS)
+	};
+
 	let fetchMock: ReturnType<typeof vi.fn>;
 
 	beforeEach(() => {
@@ -70,7 +79,8 @@ describe('/admin load', () => {
 		fetchMock = mockFetchImpl({
 			'/api/admin': { ok: true, body: [invitation] },
 			'/api/admin/settings': { ok: true, body: [setting] },
-			'/api/admin/branding': { ok: true, body: branding }
+			'/api/admin/branding': { ok: true, body: branding },
+			'/api/admin/branding/brand.json': { ok: true, body: brand }
 		});
 
 		const result = await load(loadEvent(['founder'], fetchMock));
@@ -79,11 +89,40 @@ describe('/admin load', () => {
 			title: 'Admin',
 			invitations: [invitation],
 			settings: [setting],
-			branding
+			branding,
+			brand,
+			brandError: null
 		});
 		expect(fetchMock).toHaveBeenCalledWith('/api/admin');
 		expect(fetchMock).toHaveBeenCalledWith('/api/admin/settings');
 		expect(fetchMock).toHaveBeenCalledWith('/api/admin/branding');
+		expect(fetchMock).toHaveBeenCalledWith('/api/admin/branding/brand.json');
+	});
+
+	it('returns a null brand when none is saved', async () => {
+		fetchMock = mockFetchImpl({
+			'/api/admin': { ok: true, body: [invitation] },
+			'/api/admin/settings': { ok: true, body: [setting] },
+			'/api/admin/branding': { ok: true, body: branding },
+			'/api/admin/branding/brand.json': { ok: true, body: null }
+		});
+
+		const result = await load(loadEvent(['founder'], fetchMock));
+
+		expect(result).toMatchObject({ brand: null, brandError: null });
+	});
+
+	it('returns the brand fetch error instead of failing the page', async () => {
+		fetchMock = mockFetchImpl({
+			'/api/admin': { ok: true, body: [invitation] },
+			'/api/admin/settings': { ok: true, body: [setting] },
+			'/api/admin/branding': { ok: true, body: branding },
+			'/api/admin/branding/brand.json': { ok: false, status: 500, body: 'Brand file is invalid' }
+		});
+
+		const result = await load(loadEvent(['leader'], fetchMock));
+
+		expect(result).toMatchObject({ brand: null, brandError: 'Brand file is invalid' });
 	});
 
 	it('throws a SvelteKit error with the upstream status when the invitations fetch is not ok', async () => {

@@ -14,7 +14,9 @@ const publicRoutes = [
 	'/auth/logout',
 	'/api/registration',
 	'/branding/logo.png',
-	'/branding/favicon.ico'
+	'/branding/favicon.ico',
+	'/branding/brand.json',
+	'/branding/theme.css'
 ];
 
 export const handle: Handle = async ({ event, resolve }) => {

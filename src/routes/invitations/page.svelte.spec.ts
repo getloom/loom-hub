@@ -43,6 +43,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -58,6 +59,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -72,6 +74,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -87,6 +90,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -105,6 +109,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -127,6 +132,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -149,6 +155,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -172,6 +179,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -193,6 +201,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -215,6 +224,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -242,6 +252,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -265,6 +276,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -302,6 +314,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [acceptedInvitation]
@@ -324,6 +337,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [withoutUsername]
@@ -353,6 +367,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [limited, unlimitedInvitation]
@@ -379,6 +394,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [multi]
@@ -394,6 +410,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -415,6 +432,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -436,6 +454,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -457,6 +476,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: []
@@ -478,6 +498,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [{ ...acceptedInvitation, status: 'active', max_uses: 3 }]
@@ -494,6 +515,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [{ ...acceptedInvitation, status: 'expired' }]
@@ -510,6 +532,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [acceptedInvitation]
@@ -525,6 +548,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -540,6 +564,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -557,6 +582,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -583,6 +609,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -615,6 +642,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
@@ -636,6 +664,7 @@ describe('/invitations/+page.svelte', () => {
 			data: {
 				isAuthenticated: true,
 				logoVersion: null,
+				brand: null,
 				title: 'Invitations',
 				isAdmin: false,
 				invitations: [invitation]
