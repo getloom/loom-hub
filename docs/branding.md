@@ -115,6 +115,33 @@ Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients 
 
 `https://hub.<domain>/branding/theme.css` is CSS generated from `brand.json` on each request. It is not stored on disk. It sets the Tailwind/layerstack variables that the hub and the loom widgets use (`--color-primary`, `--color-primary-content`, `--color-secondary`, `--font-sans`), for light mode, for dark mode via `prefers-color-scheme` before the page hydrates, and for `<html class="dark">` once svelte-ux has applied it. Its selectors are more specific than the compiled theme's, so it can be linked in any order. It returns 404 when there is no `brand.json`, and uses the same `ETag` as `brand.json`. Other apps should read `brand.json` rather than this file, whose variable names are specific to the hub.
 
+### keycloak.css
+
+`https://hub.<domain>/branding/keycloak.css` is CSS generated from `brand.json` on each request; it is not stored on disk. It behaves like `theme.css`: public, 404 when there is no `brand.json`, the same `ETag` as `brand.json`, `Cache-Control: no-cache`, and 304 on a matching `If-None-Match`. It has no CORS header, which `<link>` and `@import` don't need.
+
+It targets the **Keycloak 26.8 `keycloak.v2` login theme** only: it sets PatternFly 5 (`--pf-v5-*`) and `--keycloak-*` variables and a few `keycloak.v2` selectors. Other Keycloak versions, the `keycloak` (v1) login theme, the account console and the admin console are not covered.
+
+It sets:
+
+- the primary colour, in light and dark mode, for buttons, links, the active colour and the card's top border; dark mode uses `primaryDark`;
+- the primary button's text colour, using the contrast colour on the primary colour, including on hover, focus and active;
+- the text and heading fonts, when `fontStack` is set;
+- the logo in `div.kc-logo-text`, from `/branding/logo.png` on the hub;
+- when `bgLight` or `bgDark` is set, a solid page background in that mode only, replacing Keycloak's background image, with the header text colour switched to contrast with it.
+
+The accent colour, `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
+
+To use it, create a login theme with `parent=keycloak.v2` and add a CSS file to it, listed in the theme's `styles=` (for example `styles=css/styles.css css/hub.css`). The file starts with:
+
+```css
+@import url('https://hub.<domain>/branding/keycloak.css');
+```
+
+`theme.properties` cannot reference an absolute URL, so the `@import` must live in a local CSS file. The selectors are more specific than Keycloak's and PatternFly's, so the order of the stylesheets does not matter.
+
+- The logo shows only when the realm's `displayNameHtml` contains `<div class="kc-logo-text"><span>…</span></div>`. With no uploaded logo, that area is blank. The logo URL is resolved against the hub, because it is declared in the hub stylesheet, so the image loads from the hub even when the stylesheet is imported.
+- Dark mode follows the `pf-v5-theme-dark` class, which Keycloak's own script puts on `<html>` from `prefers-color-scheme`. There is no media-query fallback.
+
 Notes on the production deployment:
 
 - The host and nginx paths assume hub mounts `/mnt/loom/core/www` at `/var/www/html`. Hubs initialized with the older `/var/www:/var/www/html` mount keep the files under `/var/www/branding` on the host instead, off the block volume, and the nginx path does not apply.
