@@ -26,3 +26,7 @@ Overrides (and defaults) only affect the _first_ time a key is inserted. Once a 
 
 - invite_count_limit: the number of invitation redemptions (users who register with a code the user created) allowed in a given time-period (defined by `invite_count_cycle`); A zero will disable invites for everyone (except the founder) & -1 will disable the count check itself (meaning no limits on invites for anyone);
 - invite_count_cycle: the cadence against which the invitation count limit is tracked (i.e. 10 / year, 2 / month, 100 / lifetime);
+
+## Brand settings
+
+The `branding:*` keys (`branding:name`, `branding:primary`, `branding:primaryDark`, `branding:accent`, `branding:bgLight`, `branding:bgDark`, `branding:fontStack`, `branding:loginMessage`, `branding:ssoLabel`, `branding:emailFromName`) hold the brand tokens. They are seeded from `DEFAULT_BRAND_TOKENS` (optional tokens that are unset are stored as an empty string), and can be overridden in `config.json` for the first boot like any other default. After that they are edited through the Brand card in `/admin`, not the generic settings API.

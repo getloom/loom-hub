@@ -40,7 +40,7 @@ beforeEach(() => {
 });
 
 describe('BrandTokensForm', () => {
-	it('renders the defaults with Save enabled and Reset disabled when no brand is saved', async () => {
+	it('renders the defaults with Save and Reset enabled when no brand is loaded', async () => {
 		render(BrandTokensForm, { brand: null });
 
 		await expect.element(page.getByText('Not set: using defaults')).toBeInTheDocument();
@@ -49,7 +49,7 @@ describe('BrandTokensForm', () => {
 		await expect.element(field('Accent colour')).toHaveValue('#ff6900');
 		await expect.element(field('Font stack')).toHaveValue('');
 		await expect.element(saveButton()).not.toBeDisabled();
-		await expect.element(resetButton()).toBeDisabled();
+		await expect.element(resetButton()).not.toBeDisabled();
 	});
 
 	it('renders saved tokens and keeps Save disabled until a change', async () => {
@@ -165,7 +165,7 @@ describe('BrandTokensForm', () => {
 		render(BrandTokensForm, { brand: makeBrand() });
 
 		await resetButton().click();
-		await expect.element(page.getByText(/^Delete brand\.json\?/)).toBeInTheDocument();
+		await expect.element(page.getByText(/^Reset the brand to its default/)).toBeInTheDocument();
 		expect(fetch).not.toHaveBeenCalled();
 
 		await page.getByRole('button', { name: 'Delete', exact: true }).click();

@@ -1,17 +1,18 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { brandingUploadPath } from './brandingConfig.server';
-import { writeFileAtomic } from './brandingFs.server';
+import { getSql } from '$lib/db/postgres.server';
+import { SettingsRepo } from '$lib/system/settings/settingsRepo';
 import type { Error, Result } from './brandingService.server';
 import { deriveBrand } from './brandDerive';
 import {
 	BRAND_SCHEMA_VERSION,
+	BRAND_SETTING_PREFIX,
+	BRAND_TOKEN_KEYS,
+	DEFAULT_BRAND_TOKENS,
+	brandSettingKey,
+	brandTokensToSettings,
 	validateBrandTokens,
 	type BrandDocument,
 	type BrandFieldErrors
 } from './brandTokens';
-
-export const BRAND_FILE = 'brand.json';
 
 export interface BrandRead {
 	doc: BrandDocument;
@@ -34,114 +35,73 @@ export interface Invalid {
 //TODO replace with a proper logger system
 const log = console;
 
-const INVALID_FILE: Error = { ok: false, error: 'Brand file is invalid', code: 500 };
-
-function isMissing(error: unknown): boolean {
-	return (error as NodeJS.ErrnoException).code === 'ENOENT';
-}
-
 export class BrandService {
-	constructor(
-		private readonly dir: string = brandingUploadPath,
-		private readonly now = () => new Date()
-	) {}
+	constructor(private readonly repo: SettingsRepo = new SettingsRepo(getSql())) {}
 
-	/** 200 with null when no brand.json exists. */
-	async get(): Promise<Result<BrandRead | null> | Error> {
-		let text: string;
-		let etag: string;
-		let version: number;
+	/** Builds the brand from the branding:* settings rows. Missing rows fall back to defaults. */
+	async get(): Promise<Result<BrandRead> | Error> {
+		let rows;
 		try {
-			// One handle, so the ETag and the contents describe the same file.
-			const handle = await fs.open(path.join(this.dir, BRAND_FILE));
-			try {
-				const { mtimeMs, size } = await handle.stat();
-				text = await handle.readFile('utf8');
-				etag = `"${mtimeMs}-${size}"`;
-				version = Math.floor(mtimeMs);
-			} finally {
-				await handle.close();
-			}
+			rows = await this.repo.findByPrefix(BRAND_SETTING_PREFIX);
 		} catch (error) {
-			if (isMissing(error)) {
-				return { ok: true, data: null, code: 200 };
-			}
-			log.error(`Error reading ${BRAND_FILE}:`, error);
+			log.error('Error reading brand settings:', error);
 			return { ok: false, error: 'Failed to read brand', code: 500 };
 		}
 
-		let parsed: unknown;
-		try {
-			parsed = JSON.parse(text);
-		} catch (error) {
-			log.error(`${BRAND_FILE} is not valid JSON:`, error);
-			return INVALID_FILE;
-		}
-
-		const stored = parsed as Partial<BrandDocument> | null;
-		if (
-			typeof stored !== 'object' ||
-			stored === null ||
-			stored.schemaVersion !== BRAND_SCHEMA_VERSION ||
-			typeof stored.updatedAt !== 'string'
-		) {
-			log.error(`${BRAND_FILE} has an unsupported shape or schemaVersion`);
-			return INVALID_FILE;
-		}
-		const validation = validateBrandTokens(stored.tokens);
+		const values = new Map(rows.map((row) => [row.key, row.value]));
+		const input = Object.fromEntries(
+			BRAND_TOKEN_KEYS.map((key) => [
+				key,
+				values.get(brandSettingKey(key)) ?? DEFAULT_BRAND_TOKENS[key]
+			])
+		);
+		const validation = validateBrandTokens(input);
 		if (!validation.ok) {
-			log.error(`${BRAND_FILE} has invalid tokens:`, validation.fields);
-			return INVALID_FILE;
+			log.error('Brand settings are invalid:', validation.fields);
+			return { ok: false, error: 'Brand settings are invalid', code: 500 };
 		}
 
-		// derived is recomputed, never trusted from disk, so older files pick up derivation fixes.
+		const version = Math.max(
+			0,
+			...rows.map((row) => new Date(row.updated_at ?? row.created_at).getTime())
+		);
 		const doc: BrandDocument = {
 			schemaVersion: BRAND_SCHEMA_VERSION,
-			updatedAt: stored.updatedAt,
+			updatedAt: new Date(version).toISOString(),
 			tokens: validation.tokens,
 			derived: deriveBrand(validation.tokens)
 		};
-		return { ok: true, data: { doc, etag, version }, code: 200 };
+		return { ok: true, data: { doc, etag: `"${version}"`, version }, code: 200 };
 	}
 
-	/** Validates, derives, writes. 422 with field errors on invalid input. */
+	/** Validates, then writes all brand rows in one statement. 422 with field errors on invalid input. */
 	async save(input: unknown): Promise<Result<BrandRead> | Error | Invalid> {
 		const validation = validateBrandTokens(input);
 		if (!validation.ok) {
 			return { ok: false, error: 'Invalid brand', fields: validation.fields, code: 422 };
 		}
 
-		const doc: BrandDocument = {
-			schemaVersion: BRAND_SCHEMA_VERSION,
-			updatedAt: this.now().toISOString(),
-			tokens: validation.tokens,
-			derived: deriveBrand(validation.tokens)
-		};
-
 		try {
-			await writeFileAtomic(this.dir, BRAND_FILE, JSON.stringify(doc, null, '\t') + '\n');
+			await this.repo.upsertMany(brandTokensToSettings(validation.tokens));
 		} catch (error) {
-			log.error(`Error saving ${BRAND_FILE}:`, error);
+			log.error('Error saving brand settings:', error);
 			return { ok: false, error: 'Failed to save brand', code: 500 };
 		}
-
-		const read = await this.get();
-		if (!read.ok) return read;
-		if (!read.data) return { ok: false, error: 'Failed to save brand', code: 500 };
-		return { ok: true, data: read.data, code: 200 };
+		return this.get();
 	}
 
-	async remove(): Promise<Result<null> | Error> {
+	/** Restores the default brand. */
+	async reset(): Promise<Result<null> | Error> {
 		try {
-			await fs.rm(path.join(this.dir, BRAND_FILE), { force: true });
+			await this.repo.upsertMany(brandTokensToSettings(DEFAULT_BRAND_TOKENS));
 			return { ok: true, data: null, code: 200 };
 		} catch (error) {
-			log.error(`Error removing ${BRAND_FILE}:`, error);
+			log.error('Error resetting brand settings:', error);
 			return { ok: false, error: 'Failed to reset brand', code: 500 };
 		}
 	}
 
-	/** Never throws: the root layout calls this on every page. null when missing or unreadable. */
+	/** Never throws: the root layout calls this on every page. null when unreadable. */
 	async summary(): Promise<BrandSummary | null> {
 		try {
 			const result = await this.get();
@@ -149,7 +109,6 @@ export class BrandService {
 				log.error(`Brand summary unavailable: ${result.error}`);
 				return null;
 			}
-			if (!result.data) return null;
 			return { name: result.data.doc.tokens.name, version: result.data.version };
 		} catch (error) {
 			log.error('Error reading brand summary:', error);

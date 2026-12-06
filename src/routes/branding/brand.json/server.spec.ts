@@ -1,13 +1,28 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import sinon from 'sinon';
 import type { RequestEvent } from '@sveltejs/kit';
-import fs from 'node:fs/promises';
-import os from 'node:os';
-import path from 'node:path';
+import { DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
+import { deriveBrand } from '$lib/system/branding/brandDerive';
 import { BrandService } from '$lib/system/branding/brandService.server';
 import { GET } from './+server';
 
-const config = vi.hoisted(() => ({ brandingUploadPath: '' }));
-vi.mock('$lib/system/branding/brandingConfig.server', () => config);
+function stubBrand() {
+	const tokens = { ...DEFAULT_BRAND_TOKENS, name: 'Quiche', primary: '#0f766e' };
+	sinon.stub(BrandService.prototype, 'get').resolves({
+		ok: true,
+		data: {
+			doc: {
+				schemaVersion: 1,
+				updatedAt: new Date(7).toISOString(),
+				tokens,
+				derived: deriveBrand(tokens)
+			},
+			etag: '"7"',
+			version: 7
+		},
+		code: 200
+	});
+}
 
 function get(headers: Record<string, string> = {}) {
 	return GET({
@@ -15,23 +30,19 @@ function get(headers: Record<string, string> = {}) {
 	} as unknown as RequestEvent);
 }
 
-beforeEach(async () => {
-	config.brandingUploadPath = await fs.mkdtemp(path.join(os.tmpdir(), 'brand-public-test-'));
-});
-
-afterEach(async () => {
-	await fs.rm(config.brandingUploadPath, { recursive: true, force: true });
-});
+afterEach(() => sinon.restore());
 
 describe('GET /branding/brand.json', () => {
-	it('returns 404 when there is no brand', async () => {
-		const response = await get();
+	it('passes a service error through', async () => {
+		sinon
+			.stub(BrandService.prototype, 'get')
+			.resolves({ ok: false, error: 'Brand settings are invalid', code: 500 });
 
-		expect(response.status).toBe(404);
+		expect((await get()).status).toBe(500);
 	});
 
 	it('serves the brand with caching headers', async () => {
-		await new BrandService().save({ name: 'Quiche', primary: '#0f766e' });
+		stubBrand();
 
 		const response = await get();
 
@@ -47,7 +58,7 @@ describe('GET /branding/brand.json', () => {
 	});
 
 	it('returns 304 when If-None-Match matches', async () => {
-		await new BrandService().save({ name: 'Quiche', primary: '#0f766e' });
+		stubBrand();
 		const etag = (await get()).headers.get('ETag')!;
 
 		const response = await get({ 'If-None-Match': etag });

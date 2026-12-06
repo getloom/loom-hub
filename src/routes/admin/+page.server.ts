@@ -32,8 +32,8 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 		error(brandingResponse.status, brandingBody as string);
 	}
 
-	// Not fatal: a hand-edited, invalid brand.json must not lock admins out of the form
-	// that can overwrite or reset it.
+	// Not fatal: invalid brand settings must not lock admins out of the form
+	// that can overwrite or reset them.
 	const brandBody = await brandResponse.json().catch(() => null);
 	const brand = brandResponse.ok ? (brandBody as BrandDocument | null) : null;
 	const brandError = brandResponse.ok

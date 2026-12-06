@@ -7,7 +7,7 @@ export async function GET({ locals }: RequestEvent) {
 	requireRole(locals, ADMIN_ROLES);
 
 	const result = await new BrandService().get();
-	return json(result.ok ? (result.data?.doc ?? null) : result.error, { status: result.code });
+	return json(result.ok ? result.data.doc : result.error, { status: result.code });
 }
 
 // The body is the bare tokens object (BrandTokens), not a whole BrandDocument.
@@ -34,6 +34,6 @@ export async function PUT({ request, locals }: RequestEvent) {
 export async function DELETE({ locals }: RequestEvent) {
 	requireRole(locals, ADMIN_ROLES);
 
-	const result = await new BrandService().remove();
+	const result = await new BrandService().reset();
 	return json(result.ok ? null : result.error, { status: result.code });
 }

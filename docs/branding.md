@@ -17,7 +17,7 @@ The logo (custom or default) appears next to the brand name (or "Loom-Hub" when 
 
 The "Brand" card at the top of the "Branding" section of `/admin` edits the brand's name, colours and texts. Each colour has a colour picker and a hex field; optional colours have a "Clear" button. Errors show under each field as you type, and the preview shows the light, dark and accent colours with the text colour the hub will use on them.
 
-"Save brand" validates the form and writes `brand.json` (see below). "Reset brand" asks for confirmation, then deletes `brand.json`: the hub returns to its compiled-in purple/orange and "Loom-Hub", and other apps that read the file lose it.
+"Save brand" validates the form and writes the `branding:*` settings (see below). "Reset brand" asks for confirmation, then restores the default colours and name ("Loom-Hub", purple/orange); other apps that read the brand pick up the defaults.
 
 | Field                      | Token           | Required | Format                                                  | Limit     | Used by            |
 | -------------------------- | --------------- | -------- | ------------------------------------------------------- | --------- | ------------------ |
@@ -44,7 +44,7 @@ The changes apply on the next page load, with no rebuild or restart.
 
 ## Configuration
 
-- `BRANDING_UPLOAD_PATH`: the directory the files are written into. Defaults to `/var/www/html/branding`. The directory is the only record of the branding; nothing is stored in the database. It must be on a mounted volume, otherwise the files are lost when the container is recreated.
+- `BRANDING_UPLOAD_PATH`: the directory the files are written into. Defaults to `/var/www/html/branding`. The directory holds only the logo and favicon. Brand tokens are stored in the database (`settings` table, keys `branding:<token>`). It must be on a mounted volume, otherwise the files are lost when the container is recreated.
 - `BODY_SIZE_LIMIT`: adapter-node defaults this to `512K`, which is below the 1 MB logo cap. Raise it (e.g. `BODY_SIZE_LIMIT="50M"`) to allow logos up to the cap.
 
 ## Contract for other consumers
@@ -54,13 +54,15 @@ The filenames and URLs below are stable. All URLs are public, with no sign-in ne
 | Consumer location | Logo                                     | Favicon                                     | Brand tokens                               |
 | ----------------- | ---------------------------------------- | ------------------------------------------- | ------------------------------------------ |
 | Over HTTPS        | `https://hub.<domain>/branding/logo.png` | `https://hub.<domain>/branding/favicon.ico` | `https://hub.<domain>/branding/brand.json` |
-| Hub droplet host  | `/mnt/loom/core/www/branding/logo.png`   | `/mnt/loom/core/www/branding/favicon.ico`   | `/mnt/loom/core/www/branding/brand.json`   |
-| nginx container   | `/srv/www/branding/logo.png`             | `/srv/www/branding/favicon.ico`             | `/srv/www/branding/brand.json`             |
+| Hub droplet host  | `/mnt/loom/core/www/branding/logo.png`   | `/mnt/loom/core/www/branding/favicon.ico`   | n/a (use the HTTPS URL)                    |
+| nginx container   | `/srv/www/branding/logo.png`             | `/srv/www/branding/favicon.ico`             | n/a (use the HTTPS URL)                    |
 
-Consumers must handle a missing custom file:
+Brand tokens are not on disk: consumers on the droplet host or in the nginx container must fetch `https://hub.<domain>/branding/brand.json`. The brand always exists (defaults are seeded at boot), so `brand.json` never returns 404.
+
+Consumers must handle a missing custom logo or favicon:
 
 - On disk, the file does not exist (ENOENT).
-- Over HTTPS, `brand.json` returns 404, and the logo and favicon redirect (307) to `/logo.png` and `/favicon.png`, which are both PNGs. Consumers must follow redirects, and the content type differs from the `.ico` or uploaded file.
+- Over HTTPS, the logo and favicon redirect (307) to `/logo.png` and `/favicon.png`, which are both PNGs. Consumers must follow redirects, and the content type differs from the `.ico` or uploaded file.
 
 Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients revalidate on each use. A matching `If-None-Match` gets a 304.
 
@@ -99,7 +101,7 @@ Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients 
 ```
 
 - `schemaVersion` is `1`. A breaking change will bump it; consumers must check it and ignore versions they don't know.
-- `updatedAt` is when the brand was last saved, in ISO 8601.
+- `updatedAt` is when the brand was last saved (or first seeded at boot), in ISO 8601.
 - Every key under `tokens` is always present. A token that isn't set is `null`, so a shell adapter can use `jq -r '.tokens.loginMessage // empty'`.
 - `derived` is computed by the hub from the tokens, and is recomputed every time the file is served, so consumers never need to compute it themselves:
   - `primaryDark`: `tokens.primaryDark`, or `tokens.primary` when that is not set.
@@ -113,11 +115,11 @@ Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients 
 
 ### theme.css
 
-`https://hub.<domain>/branding/theme.css` is CSS generated from `brand.json` on each request. It is not stored on disk. It sets the Tailwind/layerstack variables that the hub and the loom widgets use (`--color-primary`, `--color-primary-content`, `--color-secondary`, `--font-sans`), for light mode, for dark mode via `prefers-color-scheme` before the page hydrates, and for `<html class="dark">` once svelte-ux has applied it. Its selectors are more specific than the compiled theme's, so it can be linked in any order. It returns 404 when there is no `brand.json`, and uses the same `ETag` as `brand.json`. Other apps should read `brand.json` rather than this file, whose variable names are specific to the hub.
+`https://hub.<domain>/branding/theme.css` is CSS generated from `brand.json` on each request. It is not stored on disk. It sets the Tailwind/layerstack variables that the hub and the loom widgets use (`--color-primary`, `--color-primary-content`, `--color-secondary`, `--font-sans`), for light mode, for dark mode via `prefers-color-scheme` before the page hydrates, and for `<html class="dark">` once svelte-ux has applied it. Its selectors are more specific than the compiled theme's, so it can be linked in any order. It always exists, and uses the same `ETag` as `brand.json`. Other apps should read `brand.json` rather than this file, whose variable names are specific to the hub.
 
 ### keycloak.css
 
-`https://hub.<domain>/branding/keycloak.css` is CSS generated from `brand.json` on each request; it is not stored on disk. It behaves like `theme.css`: public, 404 when there is no `brand.json`, the same `ETag` as `brand.json`, `Cache-Control: no-cache`, and 304 on a matching `If-None-Match`. It has no CORS header, which `<link>` and `@import` don't need.
+`https://hub.<domain>/branding/keycloak.css` is CSS generated from `brand.json` on each request; it is not stored on disk. It behaves like `theme.css`: public, the same `ETag` as `brand.json`, `Cache-Control: no-cache`, and 304 on a matching `If-None-Match`. It has no CORS header, which `<link>` and `@import` don't need.
 
 It targets the **Keycloak 26.8 `keycloak.v2` login theme** only: it sets PatternFly 5 (`--pf-v5-*`) and `--keycloak-*` variables and a few `keycloak.v2` selectors. Other Keycloak versions, the `keycloak` (v1) login theme, the account console and the admin console are not covered.
 
@@ -147,4 +149,4 @@ Notes on the production deployment:
 - The host and nginx paths assume hub mounts `/mnt/loom/core/www` at `/var/www/html`. Hubs initialized with the older `/var/www:/var/www/html` mount keep the files under `/var/www/branding` on the host instead, off the block volume, and the nginx path does not apply.
 - nginx can read the files but does not serve them publicly today.
 - The core volume is not in droplet backups and is deleted by `destroyHub`.
-- These notes apply to `brand.json` as well: it is written into the same directory as the logo and favicon.
+- `brand.json` is no longer written to this directory. External consumers on the droplet host or nginx container must be switched to the HTTPS URL before deploying this change.
