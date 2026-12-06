@@ -36,20 +36,21 @@ describe('/+layout.svelte', () => {
 		expect(themeLinks()).toHaveLength(0);
 	});
 
-	it('shows the brand name, titles the tab with it and links the theme', async () => {
+	it('shows Loom-Hub in the header, titles the tab with the brand name and links the theme', async () => {
 		renderLayout({ brand: { name: 'Quiche Pizza', version: 123 } });
 
-		await expect.element(page.getByRole('link', { name: 'Quiche Pizza' })).toBeInTheDocument();
+		await expect.element(page.getByRole('link', { name: 'Loom-Hub' })).toBeInTheDocument();
+		await expect.element(page.getByText('Quiche Pizza')).not.toBeInTheDocument();
 		await expect.poll(() => document.title).toBe('Quiche Pizza');
 		const links = themeLinks();
 		expect(links).toHaveLength(1);
 		expect(links[0].getAttribute('href')).toBe('/branding/theme.css?v=123');
 	});
 
-	it('shows the custom logo next to the brand name', async () => {
+	it('shows the custom logo next to Loom-Hub', async () => {
 		renderLayout({ brand: { name: 'Quiche Pizza', version: 123 }, logoVersion: 456 });
 
-		await expect.element(page.getByRole('link', { name: 'Quiche Pizza' })).toBeInTheDocument();
+		await expect.element(page.getByRole('link', { name: 'Loom-Hub' })).toBeInTheDocument();
 		expect(document.querySelector('img[src="/branding/logo.png?v=456"]')).not.toBeNull();
 	});
 
@@ -60,10 +61,10 @@ describe('/+layout.svelte', () => {
 		expect(document.querySelector('img[src="/branding/logo.png?v=default"]')).not.toBeNull();
 	});
 
-	it('shows the default logo next to the brand name without a custom logo', async () => {
+	it('shows the default logo next to Loom-Hub with a brand but no custom logo', async () => {
 		renderLayout({ brand: { name: 'Quiche Pizza', version: 123 } });
 
-		await expect.element(page.getByRole('link', { name: 'Quiche Pizza' })).toBeInTheDocument();
+		await expect.element(page.getByRole('link', { name: 'Loom-Hub' })).toBeInTheDocument();
 		expect(document.querySelector('img[src="/branding/logo.png?v=default"]')).not.toBeNull();
 	});
 

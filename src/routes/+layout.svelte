@@ -60,7 +60,7 @@
 			<div slot="title" class="ml-2 text-lg font-medium">
 				<a href={resolve('/')} class="flex items-center gap-2">
 					<BrandLogo version={data.logoVersion} alt="" class="h-8 w-auto max-w-48 object-contain" />
-					<span>{data.brand?.name ?? 'Loom-Hub'}</span>
+					<span>Loom-Hub</span>
 				</a>
 			</div>
 			<div slot="actions">
