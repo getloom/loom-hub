@@ -60,7 +60,7 @@ describe('applying default settings', () => {
 	let service: SettingsService;
 
 	beforeEach(() => {
-		service = { applyDefault: () => {} } as any as SettingsService;
+		service = { applyDefault: () => {} } as unknown as SettingsService;
 	});
 
 	it('applies every default when there are no overrides', async () => {

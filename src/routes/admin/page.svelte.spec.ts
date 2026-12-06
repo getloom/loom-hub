@@ -163,6 +163,7 @@ describe('/admin/+page.svelte', () => {
 		const unlimitedInvitation: InvitationWithUsernames = {
 			...acceptedInvitation,
 			invite_code: 'unlim1',
+			invite_id: acceptedInvitation.invite_id + 1,
 			status: 'active',
 			max_uses: null,
 			use_count: 4

@@ -19,7 +19,7 @@ describe('upserting a user', () => {
 	let repo: UsersRepo;
 
 	beforeEach(() => {
-		repo = { upsert: () => {} } as any as UsersRepo;
+		repo = { upsert: () => {} } as unknown as UsersRepo;
 		service = new UsersService(repo);
 	});
 
@@ -95,7 +95,7 @@ describe('listing users', () => {
 	let repo: UsersRepo;
 
 	beforeEach(() => {
-		repo = { findAll: () => {} } as any as UsersRepo;
+		repo = { findAll: () => {} } as unknown as UsersRepo;
 		service = new UsersService(repo);
 	});
 

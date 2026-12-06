@@ -5,10 +5,10 @@ import { env } from '$env/dynamic/private';
 // Postgres.js - PostgreSQL client for Node.js
 // https://github.com/porsager/postgres
 
-export type PostgresSql = Sql<any>; // TODO type
+export type PostgresSql = Sql<Record<string, postgres.PostgresType>>;
 
 // was using a type helper here, but worsens usage because of the complexity
-export interface PostgresOptions extends Options<any> {
+export interface PostgresOptions extends Options<Record<string, postgres.PostgresType>> {
 	host: string;
 	port: number;
 	database: string;

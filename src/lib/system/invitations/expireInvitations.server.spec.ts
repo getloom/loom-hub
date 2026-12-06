@@ -3,19 +3,21 @@ import sinon from 'sinon';
 import { startInvitationExpiryScheduler } from './expireInvitations.server';
 import type { InvitationService } from './invitationsService.server';
 
+type Scheduler = { __invitationExpirySchedulerHandle?: ReturnType<typeof setInterval> };
+
 describe('starting the invitation expiry scheduler', () => {
 	let service: InvitationService;
 
 	beforeEach(() => {
 		vi.useFakeTimers();
-		service = { expireOverdue: () => {} } as any as InvitationService;
-		(globalThis as any).__invitationExpirySchedulerHandle = undefined;
+		service = { expireOverdue: () => {} } as unknown as InvitationService;
+		(globalThis as unknown as Scheduler).__invitationExpirySchedulerHandle = undefined;
 	});
 
 	afterEach(() => {
-		const handle = (globalThis as any).__invitationExpirySchedulerHandle;
+		const handle = (globalThis as unknown as Scheduler).__invitationExpirySchedulerHandle;
 		if (handle) clearInterval(handle);
-		(globalThis as any).__invitationExpirySchedulerHandle = undefined;
+		(globalThis as unknown as Scheduler).__invitationExpirySchedulerHandle = undefined;
 		vi.useRealTimers();
 	});
 

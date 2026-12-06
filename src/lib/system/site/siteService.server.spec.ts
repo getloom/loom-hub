@@ -26,7 +26,7 @@ describe('deploying a site', () => {
 	let repo: SiteRepo;
 
 	beforeEach(() => {
-		repo = { create: () => {} } as any as SiteRepo;
+		repo = { create: () => {} } as unknown as SiteRepo;
 		service = new SiteService(repo);
 		extractZipToDirectory.mockReset();
 	});
@@ -103,7 +103,7 @@ describe('listing site deploys', () => {
 	let repo: SiteRepo;
 
 	beforeEach(() => {
-		repo = { findAll: () => {} } as any as SiteRepo;
+		repo = { findAll: () => {} } as unknown as SiteRepo;
 		service = new SiteService(repo);
 	});
 

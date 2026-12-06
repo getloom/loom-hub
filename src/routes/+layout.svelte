@@ -64,7 +64,7 @@
 				</a>
 			</div>
 			<div slot="actions">
-				<a href="/auth/logout">Sign out</a>
+				<a href={resolve('/auth/logout')}>Sign out</a>
 			</div>
 		</AppBar>
 
