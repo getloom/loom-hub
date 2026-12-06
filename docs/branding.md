@@ -144,7 +144,29 @@ To use it, create a login theme with `parent=keycloak.v2` and add a CSS file to 
 - The logo shows only when the realm's `displayNameHtml` contains `<div class="kc-logo-text"><span>…</span></div>`. With no uploaded logo, the default logo is shown. The logo URL is resolved against the hub, because it is declared in the hub stylesheet, so the image loads from the hub even when the stylesheet is imported.
 - Dark mode follows the `pf-v5-theme-dark` class, which Keycloak's own script puts on `<html>` from `prefers-color-scheme`. There is no media-query fallback.
 
-Notes on the production deployment:
+### mediawiki.css
+
+`https://hub.<domain>/branding/mediawiki.css` is CSS generated from `brand.json` on each request; it is not stored on disk. It behaves like `keycloak.css`: public, the same `ETag` as `brand.json`, `Cache-Control: no-cache`, and 304 on a matching `If-None-Match`. It has no CORS header, which `<link>` and `@import` don't need.
+
+It targets **MediaWiki 1.46 with Vector (legacy and 2022)** only, through Codex design tokens v2.5.1. Other skins (Timeless, MonoBook, MinervaNeue) and other MediaWiki versions are not covered.
+
+It sets:
+
+- the primary colour, in light and dark mode, as the Codex "progressive" colour (text, background, border and focus outline), which also recolours links; dark mode uses `primaryDark`;
+- the primary button's text colour, using the contrast colour on the primary colour;
+- the body and heading fonts, when `fontStack` is set.
+
+The accent colour, `bgLight`, `bgDark`, the logo and favicon (MediaWiki uses `$wgLogos` and `$wgFavicon`), `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
+
+Dark mode follows the `skin-theme-clientpref-night` class (forced dark) and, under `skin-theme-clientpref-os`, `prefers-color-scheme: dark`. The selectors are more specific than Codex's, so the order of the stylesheets does not matter.
+
+Loading the stylesheet is the wiki's responsibility, for example with an `addLink` hook in `LocalSettings.php`, or an `@import` in `MediaWiki:Common.css`:
+
+```css
+@import url('https://hub.<domain>/branding/mediawiki.css');
+```
+
+### Production deployment notes
 
 - The host and nginx paths assume hub mounts `/mnt/loom/core/www` at `/var/www/html`. Hubs initialized with the older `/var/www:/var/www/html` mount keep the files under `/var/www/branding` on the host instead, off the block volume, and the nginx path does not apply.
 - nginx can read the files but does not serve them publicly today.
