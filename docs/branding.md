@@ -11,7 +11,7 @@ A `founder`/`leader` can use the "Branding" section of `/admin` to upload, previ
 
 The format is checked from the file's leading bytes, not its name. Images are not converted or resized, and the uploaded filename is ignored.
 
-The logo replaces the brand name (or "Loom-Hub" when no brand is set) in the top bar and appears above the headings on `/signin` and `/register`. Browsers cache favicons heavily, so a changed favicon may need a hard reload to show.
+The logo (custom or default) appears next to the brand name (or "Loom-Hub" when no brand is set) in the top bar and above the headings on `/signin` and `/register`. Browsers cache favicons heavily, so a changed favicon may need a hard reload to show.
 
 ## Brand tokens
 
@@ -38,7 +38,7 @@ In the hub, a saved brand:
 
 - recolours the top bar, buttons and other `primary`/`secondary` elements, in light and dark mode;
 - sets the body font when a font stack is given;
-- replaces "Hub" in the tab title (`Admin · <name>`), and "Loom-Hub" in the top bar when no logo is uploaded and in the logo's alt text.
+- replaces "Hub" in the tab title (`Admin · <name>`), and "Loom-Hub" in the top bar text and in the logo's alt text on `/signin` and `/register`.
 
 The changes apply on the next page load, with no rebuild or restart.
 
@@ -60,7 +60,7 @@ The filenames and URLs below are stable. All URLs are public, with no sign-in ne
 Consumers must handle a missing custom file:
 
 - On disk, the file does not exist (ENOENT).
-- Over HTTPS, the logo and `brand.json` return 404, and the favicon redirects (307) to `/favicon.png`, which is a PNG.
+- Over HTTPS, `brand.json` returns 404, and the logo and favicon redirect (307) to `/logo.png` and `/favicon.png`, which are both PNGs. Consumers must follow redirects, and the content type differs from the `.ico` or uploaded file.
 
 Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients revalidate on each use. A matching `If-None-Match` gets a 304.
 
@@ -139,7 +139,7 @@ To use it, create a login theme with `parent=keycloak.v2` and add a CSS file to 
 
 `theme.properties` cannot reference an absolute URL, so the `@import` must live in a local CSS file. The selectors are more specific than Keycloak's and PatternFly's, so the order of the stylesheets does not matter.
 
-- The logo shows only when the realm's `displayNameHtml` contains `<div class="kc-logo-text"><span>…</span></div>`. With no uploaded logo, that area is blank. The logo URL is resolved against the hub, because it is declared in the hub stylesheet, so the image loads from the hub even when the stylesheet is imported.
+- The logo shows only when the realm's `displayNameHtml` contains `<div class="kc-logo-text"><span>…</span></div>`. With no uploaded logo, the default logo is shown. The logo URL is resolved against the hub, because it is declared in the hub stylesheet, so the image loads from the hub even when the stylesheet is imported.
 - Dark mode follows the `pf-v5-theme-dark` class, which Keycloak's own script puts on `<html>` from `prefers-color-scheme`. There is no media-query fallback.
 
 Notes on the production deployment:

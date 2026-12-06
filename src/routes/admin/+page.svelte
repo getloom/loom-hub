@@ -361,22 +361,14 @@
 				</div>
 
 				<div class="flex h-24 items-center justify-center">
-					{#if file === 'favicon.ico'}
-						<!-- Without a custom favicon the default arrives via a redirect. -->
-						<img
-							src="/branding/{file}?v={custom?.version ?? 'default'}"
-							alt="Current {name}"
-							class="h-8 w-8 object-contain"
-						/>
-					{:else if custom}
-						<img
-							src="/branding/{file}?v={custom.version}"
-							alt="Current {name}"
-							class="max-h-full max-w-full object-contain"
-						/>
-					{:else}
-						<p class="text-sm text-surface-content/70">No {name} uploaded</p>
-					{/if}
+					<!-- Without a custom file the default arrives via a redirect. -->
+					<img
+						src="/branding/{file}?v={custom?.version ?? 'default'}"
+						alt="Current {name}"
+						class={file === 'favicon.ico'
+							? 'h-8 w-8 object-contain'
+							: 'max-h-full max-w-full object-contain'}
+					/>
 				</div>
 
 				<input

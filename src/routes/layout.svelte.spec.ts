@@ -46,12 +46,25 @@ describe('/+layout.svelte', () => {
 		expect(links[0].getAttribute('href')).toBe('/branding/theme.css?v=123');
 	});
 
-	it('uses the brand name as the logo alt text', async () => {
+	it('shows the custom logo next to the brand name', async () => {
 		renderLayout({ brand: { name: 'Quiche Pizza', version: 123 }, logoVersion: 456 });
 
-		await expect
-			.element(page.getByAltText('Quiche Pizza'))
-			.toHaveAttribute('src', '/branding/logo.png?v=456');
+		await expect.element(page.getByRole('link', { name: 'Quiche Pizza' })).toBeInTheDocument();
+		expect(document.querySelector('img[src="/branding/logo.png?v=456"]')).not.toBeNull();
+	});
+
+	it('shows the default logo next to Loom-Hub without a custom logo or brand', async () => {
+		renderLayout();
+
+		await expect.element(page.getByRole('link', { name: 'Loom-Hub' })).toBeInTheDocument();
+		expect(document.querySelector('img[src="/branding/logo.png?v=default"]')).not.toBeNull();
+	});
+
+	it('shows the default logo next to the brand name without a custom logo', async () => {
+		renderLayout({ brand: { name: 'Quiche Pizza', version: 123 } });
+
+		await expect.element(page.getByRole('link', { name: 'Quiche Pizza' })).toBeInTheDocument();
+		expect(document.querySelector('img[src="/branding/logo.png?v=default"]')).not.toBeNull();
 	});
 
 	it('links the theme on signed-out pages too', async () => {

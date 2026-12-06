@@ -682,7 +682,9 @@ describe('/admin/+page.svelte branding section', () => {
 
 		await expect.element(page.getByText('PNG, up to 1 MB')).toBeInTheDocument();
 		await expect.element(page.getByText('ICO, up to 256 KB')).toBeInTheDocument();
-		await expect.element(page.getByText('No logo uploaded')).toBeInTheDocument();
+		await expect
+			.element(page.getByAltText('Current logo'))
+			.toHaveAttribute('src', '/branding/logo.png?v=default');
 		await expect
 			.element(page.getByAltText('Current favicon'))
 			.toHaveAttribute('src', '/branding/favicon.ico?v=default');
