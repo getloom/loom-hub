@@ -166,6 +166,31 @@ Loading the stylesheet is the wiki's responsibility, for example with an `addLin
 @import url('https://hub.<domain>/branding/mediawiki.css');
 ```
 
+### nodebb.css
+
+`https://hub.<domain>/branding/nodebb.css` is CSS generated from `brand.json` on each request; it is not stored on disk. It behaves like `mediawiki.css`: public, the same `ETag` as `brand.json`, `Cache-Control: no-cache`, and 304 on a matching `If-None-Match`. It has no CORS header, which `<link>` doesn't need.
+
+It targets **NodeBB 4.15 with the default Harmony theme (3.2.3, Bootstrap 5.3.8)** only. Other themes and other NodeBB versions are not covered.
+
+It sets:
+
+- the primary colour as Bootstrap's primary and link variables, and for `.btn-primary`, `.btn-outline-primary`, active nav pills and focused form inputs;
+- `primaryDark` for the same elements on the dark skins (cyborg, darkly, quartz, slate, solar, superhero, vapor);
+- the primary button's text colour, using the contrast colour on the primary colour;
+- the body and heading fonts, when `fontStack` is set.
+
+The accent colour, `bgLight`, `bgDark`, the logo and favicon (NodeBB uses `brand:logo` and `brand:favicon`), `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
+
+Dark mode follows the `skin-<name>` class on `<body>`, not `prefers-color-scheme`, so a light skin stays light when the OS prefers dark. The selectors are more specific than Bootstrap's, so the order of the stylesheets does not matter.
+
+Loading the stylesheet is the forum's responsibility, for example in the ACP Custom Header (`customHTML`, enabled with `useCustomHTML`):
+
+```html
+<link rel="stylesheet" href="https://hub.<domain>/branding/nodebb.css" />
+```
+
+ACP Custom CSS is compiled as SCSS and inlined, so `@import url()` there is less suitable.
+
 ### Production deployment notes
 
 - The host and nginx paths assume hub mounts `/mnt/loom/core/www` at `/var/www/html`. Hubs initialized with the older `/var/www:/var/www/html` mount keep the files under `/var/www/branding` on the host instead, off the block volume, and the nginx path does not apply.
