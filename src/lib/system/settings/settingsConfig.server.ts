@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { brandTokensToSettings, DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
 import { SettingsService } from '$lib/system/settings/settingsService.server';
 
 //TODO replace with a proper logger system
@@ -7,7 +8,8 @@ const log = console;
 
 export const DEFAULT_SETTINGS: Record<string, string> = {
 	invite_count_limit: '2',
-	invite_count_cycle: 'year'
+	invite_count_cycle: 'year',
+	...brandTokensToSettings(DEFAULT_BRAND_TOKENS)
 };
 
 const DEFAULT_CONFIG_PATH = path.resolve(process.cwd(), 'config.json');

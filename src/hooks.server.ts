@@ -17,7 +17,9 @@ const publicRoutes = [
 	'/branding/favicon.ico',
 	'/branding/brand.json',
 	'/branding/theme.css',
-	'/branding/keycloak.css'
+	'/branding/keycloak.css',
+	'/branding/mediawiki.css',
+	'/branding/nodebb.css'
 ];
 
 export const handle: Handle = async ({ event, resolve }) => {

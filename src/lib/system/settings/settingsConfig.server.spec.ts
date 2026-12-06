@@ -4,7 +4,12 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { SettingsService } from './settingsService.server';
-import { loadSettingsConfigOverrides, applyDefaultSettings } from './settingsConfig.server';
+import {
+	DEFAULT_SETTINGS,
+	loadSettingsConfigOverrides,
+	applyDefaultSettings
+} from './settingsConfig.server';
+import { BRAND_TOKEN_KEYS, DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
 
 let dir: string | undefined;
 
@@ -60,7 +65,7 @@ describe('applying default settings', () => {
 	let service: SettingsService;
 
 	beforeEach(() => {
-		service = { applyDefault: () => {} } as any as SettingsService;
+		service = { applyDefault: () => {} } as unknown as SettingsService;
 	});
 
 	it('applies every default when there are no overrides', async () => {
@@ -124,5 +129,28 @@ describe('applying default settings', () => {
 
 		expect(stub.callCount).toBe(2);
 		sinon.assert.calledWith(stub, 'other_setting', 'default-value');
+	});
+});
+
+describe('brand default settings', () => {
+	it('seeds all 10 branding keys from the default brand tokens', () => {
+		for (const key of BRAND_TOKEN_KEYS) {
+			expect(DEFAULT_SETTINGS[`branding:${key}`]).toBe(DEFAULT_BRAND_TOKENS[key] ?? '');
+		}
+		expect(Object.keys(DEFAULT_SETTINGS).filter((k) => k.startsWith('branding:'))).toHaveLength(10);
+	});
+
+	it('applies a config.json override for a branding key', async () => {
+		const service = { applyDefault: () => {} } as unknown as SettingsService;
+		const stub = sinon
+			.stub(service, 'applyDefault')
+			.resolves({ ok: true, data: undefined, code: 200 });
+
+		await applyDefaultSettings(service, DEFAULT_SETTINGS, async () => ({
+			'branding:name': 'Acme'
+		}));
+
+		expect(stub.calledWith('branding:name', 'Acme')).toBe(true);
+		expect(stub.calledWith('branding:primary', '#8200db')).toBe(true);
 	});
 });

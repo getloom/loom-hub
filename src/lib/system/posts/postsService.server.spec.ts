@@ -22,7 +22,7 @@ describe('creating a post', () => {
 	let repo: PostsRepo;
 
 	beforeEach(() => {
-		repo = { create: () => {} } as any as PostsRepo;
+		repo = { create: () => {} } as unknown as PostsRepo;
 		service = new PostsService(repo);
 	});
 
@@ -83,7 +83,7 @@ describe('listing posts', () => {
 	let repo: PostsRepo;
 
 	beforeEach(() => {
-		repo = { findAll: () => {} } as any as PostsRepo;
+		repo = { findAll: () => {} } as unknown as PostsRepo;
 		service = new PostsService(repo);
 	});
 
@@ -110,7 +110,7 @@ describe('listing latest posts', () => {
 	let repo: PostsRepo;
 
 	beforeEach(() => {
-		repo = { findLatest: () => {} } as any as PostsRepo;
+		repo = { findLatest: () => {} } as unknown as PostsRepo;
 		service = new PostsService(repo);
 	});
 
@@ -146,7 +146,7 @@ describe('getting a post', () => {
 	let repo: PostsRepo;
 
 	beforeEach(() => {
-		repo = { findById: () => {} } as any as PostsRepo;
+		repo = { findById: () => {} } as unknown as PostsRepo;
 		service = new PostsService(repo);
 	});
 

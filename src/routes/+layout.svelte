@@ -58,20 +58,13 @@
 
 		<AppBar head={false} class="bg-primary text-primary-content">
 			<div slot="title" class="ml-2 text-lg font-medium">
-				<a href={resolve('/')}>
-					{#if data.logoVersion}
-						<BrandLogo
-							version={data.logoVersion}
-							alt={data.brand?.name}
-							class="h-8 w-auto max-w-48 object-contain"
-						/>
-					{:else}
-						{data.brand?.name ?? 'Loom-Hub'}
-					{/if}
+				<a href={resolve('/')} class="flex items-center gap-2">
+					<BrandLogo version={data.logoVersion} alt="" class="h-8 w-auto max-w-48 object-contain" />
+					<span>Loom-Hub</span>
 				</a>
 			</div>
 			<div slot="actions">
-				<a href="/auth/logout">Sign out</a>
+				<a href={resolve('/auth/logout')}>Sign out</a>
 			</div>
 		</AppBar>
 

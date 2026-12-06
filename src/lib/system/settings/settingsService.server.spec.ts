@@ -16,7 +16,7 @@ describe('listing settings', () => {
 	let repo: SettingsRepo;
 
 	beforeEach(() => {
-		repo = { findAll: () => {} } as any as SettingsRepo;
+		repo = { findAll: () => {} } as unknown as SettingsRepo;
 		service = new SettingsService(repo);
 	});
 
@@ -42,7 +42,7 @@ describe('getting a setting', () => {
 	let repo: SettingsRepo;
 
 	beforeEach(() => {
-		repo = { findByKey: () => {} } as any as SettingsRepo;
+		repo = { findByKey: () => {} } as unknown as SettingsRepo;
 		service = new SettingsService(repo);
 	});
 
@@ -83,7 +83,7 @@ describe('upserting a setting', () => {
 	let repo: SettingsRepo;
 
 	beforeEach(() => {
-		repo = { upsert: () => {} } as any as SettingsRepo;
+		repo = { upsert: () => {} } as unknown as SettingsRepo;
 		service = new SettingsService(repo);
 	});
 
@@ -140,7 +140,7 @@ describe('applying a default setting', () => {
 	let repo: SettingsRepo;
 
 	beforeEach(() => {
-		repo = { insertIfMissing: () => {} } as any as SettingsRepo;
+		repo = { insertIfMissing: () => {} } as unknown as SettingsRepo;
 		service = new SettingsService(repo);
 	});
 
@@ -175,7 +175,7 @@ describe('deleting a setting', () => {
 	let repo: SettingsRepo;
 
 	beforeEach(() => {
-		repo = { delete: () => {} } as any as SettingsRepo;
+		repo = { delete: () => {} } as unknown as SettingsRepo;
 		service = new SettingsService(repo);
 	});
 

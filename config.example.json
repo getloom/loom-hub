@@ -1,4 +1,6 @@
 {
 	"invite_count_limit": "100",
-	"invite_count_cycle": "lifetime"
+	"invite_count_cycle": "lifetime",
+	"branding:name": "Loom-Hub",
+	"branding:primary": "#8200db"
 }

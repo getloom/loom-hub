@@ -1,13 +1,23 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import sinon from 'sinon';
 import type { RequestEvent } from '@sveltejs/kit';
-import fs from 'node:fs/promises';
-import os from 'node:os';
-import path from 'node:path';
+import { BrandService } from '$lib/system/branding/brandService.server';
+import { deriveBrand } from '$lib/system/branding/brandDerive';
 import { DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
 import { GET, PUT, DELETE } from './+server';
 
-const config = vi.hoisted(() => ({ brandingUploadPath: '' }));
-vi.mock('$lib/system/branding/brandingConfig.server', () => config);
+function brandRead(tokens = DEFAULT_BRAND_TOKENS) {
+	return {
+		doc: {
+			schemaVersion: 1 as const,
+			updatedAt: new Date(7).toISOString(),
+			tokens,
+			derived: deriveBrand(tokens)
+		},
+		etag: '"7"',
+		version: 7
+	};
+}
 
 function makeEvent(roles: string[], method = 'GET', body?: string): RequestEvent {
 	return {
@@ -16,13 +26,7 @@ function makeEvent(roles: string[], method = 'GET', body?: string): RequestEvent
 	} as unknown as RequestEvent;
 }
 
-beforeEach(async () => {
-	config.brandingUploadPath = await fs.mkdtemp(path.join(os.tmpdir(), 'brand-admin-test-'));
-});
-
-afterEach(async () => {
-	await fs.rm(config.brandingUploadPath, { recursive: true, force: true });
-});
+afterEach(() => sinon.restore());
 
 describe('/api/admin/branding/brand.json', () => {
 	it.each([
@@ -33,21 +37,18 @@ describe('/api/admin/branding/brand.json', () => {
 		await expect(handler(makeEvent(['member'], method, body))).rejects.toMatchObject({
 			status: 403
 		});
-		expect(await fs.readdir(config.brandingUploadPath)).toEqual([]);
 	});
 
-	it('GET returns null, then the saved document', async () => {
-		const before = await GET(makeEvent(['founder']));
-		expect(before.status).toBe(200);
-		expect(await before.json()).toBeNull();
+	it('GET returns the brand document', async () => {
+		const tokens = { ...DEFAULT_BRAND_TOKENS, name: 'Quiche', primary: '#0f766e' };
+		sinon
+			.stub(BrandService.prototype, 'get')
+			.resolves({ ok: true, data: brandRead(tokens), code: 200 });
 
-		await PUT(
-			makeEvent(['founder'], 'PUT', JSON.stringify({ name: 'Quiche', primary: '#0f766e' }))
-		);
+		const response = await GET(makeEvent(['leader']));
 
-		const after = await GET(makeEvent(['leader']));
-		expect(after.status).toBe(200);
-		expect(await after.json()).toMatchObject({
+		expect(response.status).toBe(200);
+		expect(await response.json()).toMatchObject({
 			schemaVersion: 1,
 			tokens: { name: 'Quiche', primary: '#0f766e' },
 			derived: { primaryContent: '#ffffff' }
@@ -72,24 +73,29 @@ describe('/api/admin/branding/brand.json', () => {
 				primary: 'Primary colour must be a hex colour like #8200db'
 			}
 		});
-		expect(await fs.readdir(config.brandingUploadPath)).toEqual([]);
 	});
 
 	it('PUT returns 200 with the document', async () => {
+		const save = sinon
+			.stub(BrandService.prototype, 'save')
+			.resolves({ ok: true, data: brandRead(), code: 200 });
+
 		const response = await PUT(makeEvent(['founder'], 'PUT', JSON.stringify(DEFAULT_BRAND_TOKENS)));
 
 		expect(response.status).toBe(200);
 		expect(await response.json()).toMatchObject({ schemaVersion: 1, tokens: DEFAULT_BRAND_TOKENS });
-		expect(await fs.readdir(config.brandingUploadPath)).toEqual(['brand.json']);
+		expect(save.calledOnceWith(DEFAULT_BRAND_TOKENS)).toBe(true);
 	});
 
-	it('DELETE removes the brand', async () => {
-		await PUT(makeEvent(['founder'], 'PUT', JSON.stringify(DEFAULT_BRAND_TOKENS)));
+	it('DELETE resets the brand to defaults', async () => {
+		const reset = sinon
+			.stub(BrandService.prototype, 'reset')
+			.resolves({ ok: true, data: null, code: 200 });
 
 		const response = await DELETE(makeEvent(['founder'], 'DELETE'));
 
 		expect(response.status).toBe(200);
 		expect(await response.json()).toBeNull();
-		expect(await fs.readdir(config.brandingUploadPath)).toEqual([]);
+		expect(reset.calledOnce).toBe(true);
 	});
 });

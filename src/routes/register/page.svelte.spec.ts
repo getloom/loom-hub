@@ -146,7 +146,7 @@ describe('/register/+page.svelte', () => {
 			.toHaveAttribute('src', '/branding/logo.png?v=123');
 	});
 
-	it('shows no logo when there is none', async () => {
+	it('shows the default logo when there is no custom one', async () => {
 		render(Page, {
 			data: {
 				title: 'Register',
@@ -157,7 +157,8 @@ describe('/register/+page.svelte', () => {
 			}
 		});
 
-		await expect.element(page.getByRole('heading', { level: 1 })).toBeInTheDocument();
-		await expect.element(page.getByAltText('Loom-Hub')).not.toBeInTheDocument();
+		await expect
+			.element(page.getByAltText('Loom-Hub'))
+			.toHaveAttribute('src', '/branding/logo.png?v=default');
 	});
 });

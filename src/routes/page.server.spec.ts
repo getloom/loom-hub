@@ -131,6 +131,7 @@ describe('/+page.server load', () => {
 		const result = await load(loadEvent(fetchMock));
 
 		expect(result).toEqual({
+			title: 'Home',
 			posts: [newsPost],
 			motd: motdPost,
 			quicklinks: [quicklinkPost],
@@ -155,6 +156,7 @@ describe('/+page.server load', () => {
 		const result = await load(loadEvent(fetchMock));
 
 		expect(result).toEqual({
+			title: 'Home',
 			posts: [newsPost],
 			motd: defaultMotdPost,
 			quicklinks: [],
@@ -182,7 +184,7 @@ describe('/+page.server load', () => {
 
 		const result = await load(loadEvent(fetchMock));
 
-		expect(result).toEqual({ posts: [newsPost], motd: null, quicklinks: [], quotes: [] });
+		expect(result).toEqual({ title: 'Home', posts: [newsPost], motd: null, quicklinks: [], quotes: [] });
 	});
 
 	it('throws a SvelteKit error with the upstream status when the news fetch is not ok', async () => {

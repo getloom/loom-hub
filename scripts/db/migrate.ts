@@ -25,7 +25,7 @@ export async function migrate() {
 	const status = await ley.status({
 		dir,
 		driver: 'postgres',
-		config: postgresOptions as any
+		config: postgresOptions as unknown as Record<string, unknown>
 	});
 
 	if (!status.length) {
@@ -51,7 +51,7 @@ export async function migrate() {
 	const successes = await ley.up({
 		dir,
 		driver: 'postgres',
-		config: postgresOptions as any
+		config: postgresOptions as unknown as Record<string, unknown>
 	});
 	console.log('successful migrations:', successes);
 	if (successes.length !== status.length) {

@@ -184,7 +184,7 @@
 		>
 			<svelte:fragment slot="data" let:data>
 				<tbody class="[&>tr:nth-child(even)]:bg-surface-200">
-					{#each data ?? [] as row}
+					{#each data ?? [] as row (row.invite_id)}
 						<tr class="divide-x divide-surface-300">
 							<td class="px-4 py-2 text-left">
 								<span class="flex items-center justify-between gap-2">

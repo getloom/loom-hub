@@ -23,7 +23,7 @@ function fakeSettingsService(overrides: Record<string, string> = {}): SettingsSe
 						}
 					: { ok: false, error: 'Setting not found', code: 404 }
 			)
-	} as any as SettingsService;
+	} as unknown as SettingsService;
 }
 
 describe('creating an invitation', () => {
@@ -49,7 +49,7 @@ describe('creating an invitation', () => {
 			create: () => {},
 			findAllByCreator: () => {},
 			countRedemptionsByCreatorSince: () => {}
-		} as any as InvitationRepo;
+		} as unknown as InvitationRepo;
 		sinon.stub(repo, 'countRedemptionsByCreatorSince').resolves(0);
 
 		settingsService = fakeSettingsService();
@@ -63,7 +63,7 @@ describe('creating an invitation', () => {
 		const result = await service.create('user-sub');
 
 		expect(result).toEqual({ ok: true, data: invitation, code: 201 });
-		const [createdBy, invite_code, expiresAt] = stub.firstCall.args;
+		const [createdBy, , expiresAt] = stub.firstCall.args;
 		expect(createdBy).toBe('user-sub');
 		const daysOut = Math.round((expiresAt!.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
 		expect(daysOut).toBe(90);
@@ -74,7 +74,7 @@ describe('creating an invitation', () => {
 		const stub = sinon.stub(repo, 'create').resolves(invitation);
 
 		const result = await service.create('user-sub', customExpiresAt);
-		const [createdBy, invite_code, expiresAt] = stub.firstCall.args;
+		const [, invite_code] = stub.firstCall.args;
 
 		expect(result).toEqual({ ok: true, data: invitation, code: 201 });
 		sinon.assert.calledWith(stub, 'user-sub', invite_code, customExpiresAt);
@@ -260,7 +260,7 @@ describe('enforcing the invite count limit', () => {
 		repo = {
 			create: () => {},
 			countRedemptionsByCreatorSince: () => {}
-		} as any as InvitationRepo;
+		} as unknown as InvitationRepo;
 		sinon.stub(repo, 'create').resolves(invitation);
 	});
 
@@ -459,7 +459,7 @@ describe('listing invitations', () => {
 		repo = {
 			create: () => {},
 			findAllByCreator: () => {}
-		} as any as InvitationRepo;
+		} as unknown as InvitationRepo;
 
 		service = new InvitationService(repo);
 	});
@@ -526,7 +526,7 @@ describe('listing all invitations', () => {
 	beforeEach(() => {
 		repo = {
 			findAll: () => {}
-		} as any as InvitationRepo;
+		} as unknown as InvitationRepo;
 
 		service = new InvitationService(repo);
 	});
@@ -584,7 +584,7 @@ describe('deleting an invitation', () => {
 			findAllByCreator: () => {},
 			findById: () => {},
 			delete: () => {}
-		} as any as InvitationRepo;
+		} as unknown as InvitationRepo;
 
 		service = new InvitationService(repo);
 	});
@@ -731,7 +731,7 @@ describe('deleting an invitation', () => {
 		beforeEach(() => {
 			repo = {
 				expireOverdue: () => {}
-			} as any as InvitationRepo;
+			} as unknown as InvitationRepo;
 
 			service = new InvitationService(repo);
 		});
@@ -813,7 +813,7 @@ describe('revoking a redemption', () => {
 			revokeRedemption: () => {},
 			markRevokedIfAllRevoked: () => {},
 			findByIdAdmin: () => {}
-		} as any as InvitationRepo;
+		} as unknown as InvitationRepo;
 
 		keycloakAdmin = { deactivateUser: sinon.stub() };
 		service = new InvitationService(repo, keycloakAdmin);

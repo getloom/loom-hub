@@ -54,6 +54,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 	}
 
 	return {
+		title: 'Home',
 		posts: newsBody as Post[],
 		motd,
 		quicklinks: quicklinksBody as Post[],

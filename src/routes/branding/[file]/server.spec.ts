@@ -39,7 +39,25 @@ describe('GET /branding/[file]', () => {
 		expect(response.headers.get('Cache-Control')).toBe('no-cache');
 	});
 
-	it.each(['logo.png', 'unknown.png', 'constructor'])('returns 404 for %s', async (file) => {
+	it('serves a custom logo', async () => {
+		await fs.writeFile(path.join(config.brandingUploadPath, 'logo.png'), 'logo');
+
+		const response = await get('logo.png');
+
+		expect(response.status).toBe(200);
+		expect(response.headers.get('Content-Type')).toBe('image/png');
+		expect(await response.text()).toBe('logo');
+	});
+
+	it('redirects to the default logo when there is no custom one', async () => {
+		const response = await get('logo.png');
+
+		expect(response.status).toBe(307);
+		expect(response.headers.get('Location')).toBe('/logo.png');
+		expect(response.headers.get('Cache-Control')).toBe('no-cache');
+	});
+
+	it.each(['unknown.png', 'constructor'])('returns 404 for %s', async (file) => {
 		const response = await get(file);
 
 		expect(response.status).toBe(404);

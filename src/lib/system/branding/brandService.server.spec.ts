@@ -1,73 +1,92 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
-import fs from 'node:fs/promises';
-import os from 'node:os';
-import path from 'node:path';
-import { BRAND_FILE, BrandService } from './brandService.server';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import sinon from 'sinon';
+import type { SettingsRepo } from '$lib/system/settings/settingsRepo';
+import type { Setting } from '$lib/system/settings/settingsService';
+import { BrandService } from './brandService.server';
 import { deriveBrand } from './brandDerive';
-import { DEFAULT_BRAND_TOKENS } from './brandTokens';
+import { DEFAULT_BRAND_TOKENS, brandTokensToSettings } from './brandTokens';
 
-const tempDirs: string[] = [];
-const fixedNow = new Date('2026-12-03T21:00:00.000Z');
+const t0 = new Date('2026-12-01T00:00:00.000Z');
+const t1 = new Date('2026-12-03T21:00:00.000Z');
 
-async function makeService() {
-	const parent = await fs.mkdtemp(path.join(os.tmpdir(), 'brand-service-test-'));
-	tempDirs.push(parent);
-	const dir = path.join(parent, 'branding');
-	return { dir, service: new BrandService(dir, () => fixedNow) };
+function rowsFor(values: Record<string, string>, updated: Date | null = null): Setting[] {
+	return Object.entries(values).map(([key, value]) => ({
+		key,
+		value,
+		created_at: t0,
+		updated_at: updated
+	}));
 }
-
-async function listDir(dir: string): Promise<string[]> {
-	return fs.readdir(dir).catch(() => []);
-}
-
-afterEach(async () => {
-	vi.restoreAllMocks();
-	await Promise.all(tempDirs.map((dir) => fs.rm(dir, { recursive: true, force: true })));
-	tempDirs.length = 0;
-});
 
 describe('BrandService', () => {
-	it('returns null when there is no brand file', async () => {
-		const { service } = await makeService();
+	let repo: { findByPrefix: sinon.SinonStub; upsertMany: sinon.SinonStub };
+	let service: BrandService;
 
-		expect(await service.get()).toEqual({ ok: true, data: null, code: 200 });
-		expect(await service.summary()).toBeNull();
+	beforeEach(() => {
+		repo = { findByPrefix: sinon.stub(), upsertMany: sinon.stub().resolves([]) };
+		service = new BrandService(repo as unknown as SettingsRepo);
 	});
 
-	it('saves a normalized document atomically with mode 0644', async () => {
-		const { dir, service } = await makeService();
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
+	it('falls back to defaults when rows are missing', async () => {
+		repo.findByPrefix.resolves([]);
+
+		const result = await service.get();
+
+		if (!result.ok) throw new Error('expected a brand');
+		expect(result.data.doc.tokens).toEqual(DEFAULT_BRAND_TOKENS);
+		expect(result.data.version).toBe(0);
+		expect(result.data.etag).toBe('"0"');
+	});
+
+	it('maps empty-string rows to null tokens', async () => {
+		repo.findByPrefix.resolves(
+			rowsFor({ ...brandTokensToSettings(DEFAULT_BRAND_TOKENS), 'branding:name': 'Acme' })
+		);
+
+		const result = await service.get();
+
+		if (!result.ok) throw new Error('expected a brand');
+		const tokens = { ...DEFAULT_BRAND_TOKENS, name: 'Acme' };
+		expect(result.data.doc.tokens).toEqual(tokens);
+		expect(result.data.doc.derived).toEqual(deriveBrand(tokens));
+	});
+
+	it('derives version, etag and updatedAt from the newest updated_at ?? created_at', async () => {
+		const rows = rowsFor(brandTokensToSettings(DEFAULT_BRAND_TOKENS));
+		repo.findByPrefix.resolves(rows);
+		const before = await service.get();
+
+		rows[2].updated_at = t1;
+		const after = await service.get();
+
+		if (!before.ok || !after.ok) throw new Error('expected a brand');
+		expect(before.data.version).toBe(t0.getTime());
+		expect(before.data.doc.updatedAt).toBe(t0.toISOString());
+		expect(after.data.version).toBe(t1.getTime());
+		expect(after.data.etag).toBe(`"${t1.getTime()}"`);
+		expect(after.data.doc.updatedAt).toBe(t1.toISOString());
+		expect(after.data.etag).not.toBe(before.data.etag);
+	});
+
+	it('saves a normalized brand with all 10 keys in one upsert', async () => {
+		repo.findByPrefix.resolves(rowsFor(brandTokensToSettings(DEFAULT_BRAND_TOKENS), t1));
 
 		const result = await service.save({ name: ' Quiche Pizza ', primary: '#0F766E', accent: '' });
 
-		const tokens = {
-			...DEFAULT_BRAND_TOKENS,
-			name: 'Quiche Pizza',
-			primary: '#0f766e',
-			accent: null
-		};
-		const expected = {
-			schemaVersion: 1,
-			updatedAt: '2026-12-03T21:00:00.000Z',
-			tokens,
-			derived: deriveBrand(tokens)
-		};
-		expect(result).toEqual({
-			ok: true,
-			data: { doc: expected, etag: expect.stringMatching(/^".+"$/), version: expect.any(Number) },
-			code: 200
-		});
-		expect(await listDir(dir)).toEqual([BRAND_FILE]);
-
-		const file = path.join(dir, BRAND_FILE);
-		const text = await fs.readFile(file, 'utf8');
-		expect(text).toBe(JSON.stringify(expected, null, '\t') + '\n');
-		expect((await fs.stat(file)).mode & 0o777).toBe(0o644);
-		expect((await fs.stat(dir)).mode & 0o777).toBe(0o755);
+		expect(repo.upsertMany.calledOnce).toBe(true);
+		const entries = repo.upsertMany.firstCall.args[0];
+		expect(Object.keys(entries)).toHaveLength(10);
+		expect(entries['branding:name']).toBe('Quiche Pizza');
+		expect(entries['branding:primary']).toBe('#0f766e');
+		expect(entries['branding:accent']).toBe('');
+		expect(result.ok).toBe(true);
 	});
 
 	it('returns 422 with field errors and writes nothing for invalid input', async () => {
-		const { dir, service } = await makeService();
-
 		const result = await service.save({ name: '', primary: '#abc' });
 
 		expect(result).toEqual({
@@ -79,55 +98,48 @@ describe('BrandService', () => {
 			},
 			code: 422
 		});
-		expect(await listDir(dir)).toEqual([]);
+		expect(repo.upsertMany.called).toBe(false);
 	});
 
-	it('recomputes derived values instead of trusting the file', async () => {
-		const { dir, service } = await makeService();
-		await service.save(DEFAULT_BRAND_TOKENS);
-		const file = path.join(dir, BRAND_FILE);
-		const stored = JSON.parse(await fs.readFile(file, 'utf8'));
-		stored.derived.primaryContent = '#123456';
-		await fs.writeFile(file, JSON.stringify(stored));
-
-		const result = await service.get();
-
-		if (!result.ok || !result.data) throw new Error('expected a brand');
-		expect(result.data.doc.derived).toEqual(deriveBrand(DEFAULT_BRAND_TOKENS));
+	it('reset upserts the defaults', async () => {
+		expect(await service.reset()).toEqual({ ok: true, data: null, code: 200 });
+		expect(repo.upsertMany.firstCall.args[0]).toEqual(brandTokensToSettings(DEFAULT_BRAND_TOKENS));
 	});
 
-	it.each([
-		['corrupt JSON', '{not json'],
-		['an unknown schemaVersion', JSON.stringify({ schemaVersion: 2, updatedAt: 'x', tokens: {} })],
-		[
-			'invalid tokens',
-			JSON.stringify({ schemaVersion: 1, updatedAt: 'x', tokens: { name: '', primary: 'red' } })
-		]
-	])('handles %s on disk without throwing', async (_name, contents) => {
-		const { dir, service } = await makeService();
-		await fs.mkdir(dir, { recursive: true });
-		await fs.writeFile(path.join(dir, BRAND_FILE), contents);
+	it('returns 500 when stored values are invalid', async () => {
 		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+		repo.findByPrefix.resolves(rowsFor({ 'branding:primary': 'red' }));
 
-		expect(await service.get()).toEqual({ ok: false, error: 'Brand file is invalid', code: 500 });
+		expect(await service.get()).toEqual({
+			ok: false,
+			error: 'Brand settings are invalid',
+			code: 500
+		});
 		expect(await service.summary()).toBeNull();
 		expect(log).toHaveBeenCalled();
 	});
 
-	it('removes the file, and removing again succeeds', async () => {
-		const { dir, service } = await makeService();
-		await service.save(DEFAULT_BRAND_TOKENS);
+	it('returns 500 on repo failures and summary never throws', async () => {
+		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+		repo.findByPrefix.rejects(new Error('db down'));
+		repo.upsertMany.rejects(new Error('db down'));
 
-		expect(await service.remove()).toEqual({ ok: true, data: null, code: 200 });
-		expect(await service.remove()).toEqual({ ok: true, data: null, code: 200 });
-		expect(await listDir(dir)).toEqual([]);
+		expect(await service.get()).toEqual({ ok: false, error: 'Failed to read brand', code: 500 });
+		expect(await service.save(DEFAULT_BRAND_TOKENS)).toEqual({
+			ok: false,
+			error: 'Failed to save brand',
+			code: 500
+		});
+		expect(await service.reset()).toEqual({ ok: false, error: 'Failed to reset brand', code: 500 });
+		expect(await service.summary()).toBeNull();
+		expect(log).toHaveBeenCalled();
 	});
 
 	it('summarizes the name and version', async () => {
-		const { dir, service } = await makeService();
-		await service.save({ ...DEFAULT_BRAND_TOKENS, name: 'Quiche Pizza' });
-		const { mtimeMs } = await fs.stat(path.join(dir, BRAND_FILE));
+		repo.findByPrefix.resolves(
+			rowsFor({ ...brandTokensToSettings(DEFAULT_BRAND_TOKENS), 'branding:name': 'Quiche' }, t1)
+		);
 
-		expect(await service.summary()).toEqual({ name: 'Quiche Pizza', version: Math.floor(mtimeMs) });
+		expect(await service.summary()).toEqual({ name: 'Quiche', version: t1.getTime() });
 	});
 });

@@ -55,7 +55,7 @@
 		return BRAND_FIELDS[key].kind === 'color' ? trimmed.toLowerCase() : trimmed;
 	}
 
-	// Without a saved brand the draft always counts as dirty, so the defaults can be saved.
+	// If the brand could not be loaded the draft always counts as dirty, so the defaults can be saved.
 	let dirty = $derived(
 		!brand || BRAND_TOKEN_KEYS.some((key) => normalized(key, draft[key]) !== brand.tokens[key])
 	);
@@ -246,11 +246,7 @@
 		>
 			{saving ? 'Saving...' : 'Save brand'}
 		</Button>
-		<Button
-			variant="outline"
-			disabled={(!brand && !loadError) || busy}
-			onclick={() => (confirmingReset = true)}
-		>
+		<Button variant="outline" disabled={busy} onclick={() => (confirmingReset = true)}>
 			Reset brand
 		</Button>
 	</div>
@@ -260,8 +256,8 @@
 	<div slot="title">Reset brand</div>
 	<div class="p-4">
 		<p>
-			Delete brand.json? The hub returns to its default colours and name, and other apps that read
-			the brand file will lose it.
+			Reset the brand to its default colours and name? Other apps that read the brand will pick up
+			the defaults.
 		</p>
 	</div>
 	<div slot="actions" class="flex justify-end gap-2 p-4">
