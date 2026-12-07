@@ -15,28 +15,28 @@ The logo (custom or default) appears next to the brand name (or "Loom-Hub" when 
 
 ## Brand tokens
 
-The "Brand" card at the top of the "Branding" section of `/admin` edits the brand's name, colours and texts. Each colour has a colour picker and a hex field; optional colours have a "Clear" button. Errors show under each field as you type, and the preview shows the light, dark and accent colours with the text colour the hub will use on them.
+The "Brand" card at the top of the "Branding" section of `/admin` edits the brand's name, colors and texts. Each color has a color picker and a hex field; optional colors have a "Clear" button. Errors show under each field as you type, and the preview shows the light, dark and accent colors with the text color the hub will use on them.
 
-"Save brand" validates the form and writes the `branding:*` settings (see below). "Reset brand" asks for confirmation, then restores the default colours and name ("Loom-Hub", purple/orange); other apps that read the brand pick up the defaults.
+"Save brand" validates the form and writes the `branding:*` settings (see below). "Reset brand" asks for confirmation, then restores the default colors and name ("Loom-Hub", purple/orange); other apps that read the brand pick up the defaults.
 
-| Field                      | Token           | Required | Format                                                  | Limit     | Used by            |
-| -------------------------- | --------------- | -------- | ------------------------------------------------------- | --------- | ------------------ |
-| Name                       | `name`          | Yes      | Text                                                    | 64 chars  | Hub and other apps |
-| Primary colour             | `primary`       | Yes      | Hex `#rrggbb`                                           |           | Hub and other apps |
-| Primary colour (dark mode) | `primaryDark`   | No       | Hex `#rrggbb`; defaults to the primary colour           |           | Hub and other apps |
-| Accent colour              | `accent`        | No       | Hex `#rrggbb`                                           |           | Hub and other apps |
-| Background (light)         | `bgLight`       | No       | Hex `#rrggbb`                                           |           | Other apps only    |
-| Background (dark)          | `bgDark`        | No       | Hex `#rrggbb`                                           |           | Other apps only    |
-| Font stack                 | `fontStack`     | No       | CSS font-family list: letters, digits, spaces, `,'"._-` | 200 chars | Hub and other apps |
-| Login message              | `loginMessage`  | No       | Text; may contain line breaks                           | 500 chars | Other apps only    |
-| SSO button label           | `ssoLabel`      | No       | Text                                                    | 32 chars  | Other apps only    |
-| Email sender name          | `emailFromName` | No       | Text; no line breaks                                    | 64 chars  | Other apps only    |
+| Field                     | Token           | Required | Format                                                  | Limit     | Used by            |
+| ------------------------- | --------------- | -------- | ------------------------------------------------------- | --------- | ------------------ |
+| Name                      | `name`          | Yes      | Text                                                    | 64 chars  | Hub and other apps |
+| Primary color             | `primary`       | Yes      | Hex `#rrggbb`                                           |           | Hub and other apps |
+| Primary color (dark mode) | `primaryDark`   | No       | Hex `#rrggbb`; defaults to the primary color            |           | Hub and other apps |
+| Accent color              | `accent`        | No       | Hex `#rrggbb`                                           |           | Hub and other apps |
+| Background (light)        | `bgLight`       | No       | Hex `#rrggbb`                                           |           | Other apps only    |
+| Background (dark)         | `bgDark`        | No       | Hex `#rrggbb`                                           |           | Other apps only    |
+| Font stack                | `fontStack`     | No       | CSS font-family list: letters, digits, spaces, `,'"._-` | 200 chars | Hub and other apps |
+| Login message             | `loginMessage`  | No       | Text; may contain line breaks                           | 500 chars | Other apps only    |
+| SSO button label          | `ssoLabel`      | No       | Text                                                    | 32 chars  | Other apps only    |
+| Email sender name         | `emailFromName` | No       | Text; no line breaks                                    | 64 chars  | Other apps only    |
 
-Values are trimmed, and an empty value means "not set". Colours are stored lowercase. Control characters are rejected everywhere except line breaks in the login message.
+Values are trimmed, and an empty value means "not set". Colors are stored lowercase. Control characters are rejected everywhere except line breaks in the login message.
 
 In the hub, a saved brand:
 
-- recolours the top bar, buttons and other `primary`/`secondary` elements, in light and dark mode;
+- recolors the top bar, buttons and other `primary`/`secondary` elements, in light and dark mode;
 - sets the body font when a font stack is given;
 - replaces "Hub" in the tab title (`Admin · <name>`), and "Loom-Hub" in the top bar text and in the logo's alt text on `/signin` and `/register`.
 
@@ -62,7 +62,7 @@ Brand tokens are not on disk: consumers on the droplet host or in the nginx cont
 Consumers must handle a missing custom logo or favicon:
 
 - On disk, the file does not exist (ENOENT).
-- Over HTTPS, the logo and favicon redirect (307) to `/logo.png` and `/favicon.png`, which are both PNGs. Consumers must follow redirects, and the content type differs from the `.ico` or uploaded file.
+- Over HTTPS, the logo and favicon URLs return the default image directly (200). The content types are the same as for uploaded files (`image/png` and `image/x-icon`).
 
 Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients revalidate on each use. A matching `If-None-Match` gets a 304.
 
@@ -105,9 +105,9 @@ Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients 
 - Every key under `tokens` is always present. A token that isn't set is `null`, so a shell adapter can use `jq -r '.tokens.loginMessage // empty'`.
 - `derived` is computed by the hub from the tokens, and is recomputed every time the file is served, so consumers never need to compute it themselves:
   - `primaryDark`: `tokens.primaryDark`, or `tokens.primary` when that is not set.
-  - `primaryRgb`, `primaryDarkRgb`: the same colours as space-separated `r g b`, for `rgb(var(--x))` styles.
-  - `primaryShades`: the primary colour mixed 15%, 30% and 45% toward black.
-  - `primaryContent`, `primaryDarkContent`, `accentContent`: `#ffffff` or `#000000`, whichever has more WCAG contrast on that colour. `accentContent` is `null` when there is no accent.
+  - `primaryRgb`, `primaryDarkRgb`: the same colors as space-separated `r g b`, for `rgb(var(--x))` styles.
+  - `primaryShades`: the primary color mixed 15%, 30% and 45% toward black.
+  - `primaryContent`, `primaryDarkContent`, `accentContent`: `#ffffff` or `#000000`, whichever has more WCAG contrast on that color. `accentContent` is `null` when there is no accent.
   - Apart from `accentContent`, no derived value is ever `null`.
 - The logo and favicon are not listed in the file; use their URLs above.
 - Over HTTPS, `brand.json` is served as `application/json` with `Access-Control-Allow-Origin: *`, so pages on other subdomains can fetch it from the browser.
@@ -125,13 +125,13 @@ It targets the **Keycloak 26.8 `keycloak.v2` login theme** only: it sets Pattern
 
 It sets:
 
-- the primary colour, in light and dark mode, for buttons, links, the active colour and the card's top border; dark mode uses `primaryDark`;
-- the primary button's text colour, using the contrast colour on the primary colour, including on hover, focus and active;
+- the primary color, in light and dark mode, for buttons, links, the active color and the card's top border; dark mode uses `primaryDark`;
+- the primary button's text color, using the contrast color on the primary color, including on hover, focus and active;
 - the text and heading fonts, when `fontStack` is set;
 - the logo in `div.kc-logo-text`, from `/branding/logo.png` on the hub;
-- when `bgLight` or `bgDark` is set, a solid page background in that mode only, replacing Keycloak's background image, with the header text colour switched to contrast with it.
+- when `bgLight` or `bgDark` is set, a solid page background in that mode only, replacing Keycloak's background image, with the header text color switched to contrast with it.
 
-The accent colour, `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
+The accent color, `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
 
 To use it, create a login theme with `parent=keycloak.v2` and add a CSS file to it, listed in the theme's `styles=` (for example `styles=css/styles.css css/hub.css`). The file starts with:
 
@@ -152,11 +152,11 @@ It targets **MediaWiki 1.46 with Vector (legacy and 2022)** only, through Codex 
 
 It sets:
 
-- the primary colour, in light and dark mode, as the Codex "progressive" colour (text, background, border and focus outline), which also recolours links; dark mode uses `primaryDark`;
-- the primary button's text colour, using the contrast colour on the primary colour;
+- the primary color, in light and dark mode, as the Codex "progressive" color (text, background, border and focus outline), which also recolors links; dark mode uses `primaryDark`;
+- the primary button's text color, using the contrast color on the primary color;
 - the body and heading fonts, when `fontStack` is set.
 
-The accent colour, `bgLight`, `bgDark`, the logo and favicon (MediaWiki uses `$wgLogos` and `$wgFavicon`), `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
+The accent color, `bgLight`, `bgDark`, the logo and favicon (MediaWiki uses `$wgLogos` and `$wgFavicon`), `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
 
 Dark mode follows the `skin-theme-clientpref-night` class (forced dark) and, under `skin-theme-clientpref-os`, `prefers-color-scheme: dark`. The selectors are more specific than Codex's, so the order of the stylesheets does not matter.
 
@@ -174,12 +174,12 @@ It targets **NodeBB 4.15 with the default Harmony theme (3.2.3, Bootstrap 5.3.8)
 
 It sets:
 
-- the primary colour as Bootstrap's primary and link variables, and for `.btn-primary`, `.btn-outline-primary`, active nav pills and focused form inputs;
+- the primary color as Bootstrap's primary and link variables, and for `.btn-primary`, `.btn-outline-primary`, active nav pills and focused form inputs;
 - `primaryDark` for the same elements on the dark skins (cyborg, darkly, quartz, slate, solar, superhero, vapor);
-- the primary button's text colour, using the contrast colour on the primary colour;
+- the primary button's text color, using the contrast color on the primary color;
 - the body and heading fonts, when `fontStack` is set.
 
-The accent colour, `bgLight`, `bgDark`, the logo and favicon (NodeBB uses `brand:logo` and `brand:favicon`), `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
+The accent color, `bgLight`, `bgDark`, the logo and favicon (NodeBB uses `brand:logo` and `brand:favicon`), `name`, `loginMessage`, `ssoLabel` and `emailFromName` are not used.
 
 Dark mode follows the `skin-<name>` class on `<body>`, not `prefers-color-scheme`, so a light skin stays light when the OS prefers dark. The selectors are more specific than Bootstrap's, so the order of the stylesheets does not matter.
 

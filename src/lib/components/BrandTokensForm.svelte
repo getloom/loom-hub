@@ -256,7 +256,7 @@
 	<div slot="title">Reset brand</div>
 	<div class="p-4">
 		<p>
-			Reset the brand to its default colours and name? Other apps that read the brand will pick up
+			Reset the brand to its default colors and name? Other apps that read the brand will pick up
 			the defaults.
 		</p>
 	</div>

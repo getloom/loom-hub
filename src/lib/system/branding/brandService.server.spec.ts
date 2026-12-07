@@ -94,7 +94,7 @@ describe('BrandService', () => {
 			error: 'Invalid brand',
 			fields: {
 				name: 'Name is required',
-				primary: 'Primary colour must be a hex colour like #8200db'
+				primary: 'Primary color must be a hex color like #8200db'
 			},
 			code: 422
 		});

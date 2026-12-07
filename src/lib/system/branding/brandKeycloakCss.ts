@@ -5,7 +5,7 @@ const LIGHT = 'html.login-pf:not(.pf-v5-theme-dark)';
 const DARK = 'html.login-pf.pf-v5-theme-dark';
 
 // Targets the Keycloak 26.8 keycloak.v2 login theme (PatternFly 5).
-// Only validated values reach this function: hex colours and an allowlisted font stack,
+// Only validated values reach this function: hex colors and an allowlisted font stack,
 // so nothing here can break out of a declaration. Never emit name, loginMessage or ssoLabel.
 export function renderKeycloakCss(doc: BrandDocument): string {
 	const { tokens, derived } = doc;
@@ -41,7 +41,7 @@ export function renderKeycloakCss(doc: BrandDocument): string {
 		`--keycloak-card-top-color: ${derived.primaryDark};`
 	];
 	// Button text goes through the button's own tokens: overriding the global
-	// --pf-v5-global--Color--light-100 would also recolour #kc-header-wrapper.
+	// --pf-v5-global--Color--light-100 would also recolor #kc-header-wrapper.
 	const buttonText = (color: string) =>
 		['', '--hover', '--focus', '--active'].map(
 			(state) => `--pf-v5-c-button--m-primary${state}--Color: ${color};`
@@ -52,13 +52,13 @@ export function renderKeycloakCss(doc: BrandDocument): string {
 			.map((line) => `\t${line}`)
 			.join('\n');
 	const rule = (selector: string, lines: (string | null)[]) => `${selector} {\n${block(lines)}\n}`;
-	// #kc-header-wrapper sits on the page background and reads its colour from
+	// #kc-header-wrapper sits on the page background and reads its color from
 	// var(--pf-v5-global--Color--light-100) !important; declaring the variable on the element
-	// itself feeds that var(), so the header follows the background's contrast colour.
-	const background = (mode: string, colour: string) => [
-		rule(`${mode} body`, [`background: ${colour};`]),
+	// itself feeds that var(), so the header follows the background's contrast color.
+	const background = (mode: string, color: string) => [
+		rule(`${mode} body`, [`background: ${color};`]),
 		rule(`${mode} #kc-header-wrapper`, [
-			`--pf-v5-global--Color--light-100: ${contrastText(colour)};`
+			`--pf-v5-global--Color--light-100: ${contrastText(color)};`
 		])
 	];
 

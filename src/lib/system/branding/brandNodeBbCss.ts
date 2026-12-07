@@ -2,7 +2,7 @@ import type { BrandDocument } from './brandTokens';
 import { hexToRgb, shade } from './brandDerive';
 
 // Targets NodeBB 4.15 (nodebb-theme-harmony 3.2.3, Bootstrap 5.3.8) only.
-// Only validated values reach this function: hex colours and an allowlisted font stack,
+// Only validated values reach this function: hex colors and an allowlisted font stack,
 // so nothing here can break out of a declaration. Never emit name, loginMessage, ssoLabel
 // or emailFromName.
 export const DARK_SKINS = ['cyborg', 'darkly', 'quartz', 'slate', 'solar', 'superhero', 'vapor'];
@@ -20,7 +20,7 @@ const rule = (selectors: string[], lines: Line[]) =>
 // Bootstrap wants comma-separated channels; derived values are space-separated.
 const commaRgb = (rgb: string) => rgb.split(' ').join(', ');
 
-interface Colours {
+interface Colors {
 	base: string;
 	hover: string;
 	active: string;
@@ -34,7 +34,7 @@ interface Colours {
 // - Dark rules are html:root body.skin-<name> (0,2,2) and html:root body.skin-<name> .x
 //   (0,3,2), so they beat the light rules on dark skins.
 // - Dark mode is a skin class on <body>, not data-bs-theme or prefers-color-scheme.
-function colourRules(prefixes: string[], c: Colours): string[] {
+function colorRules(prefixes: string[], c: Colors): string[] {
 	const on = (suffix: string) => prefixes.map((p) => `${p}${suffix}`);
 	const rules: string[] = [];
 
@@ -103,14 +103,14 @@ function colourRules(prefixes: string[], c: Colours): string[] {
 export function renderNodeBbCss(doc: BrandDocument): string {
 	const { tokens, derived } = doc;
 
-	const light: Colours = {
+	const light: Colors = {
 		base: tokens.primary,
 		hover: derived.primaryShades.dark,
 		active: derived.primaryShades.darker,
 		content: derived.primaryContent,
 		rgb: commaRgb(derived.primaryRgb)
 	};
-	const dark: Colours = {
+	const dark: Colors = {
 		base: derived.primaryDark,
 		hover: shade(derived.primaryDark, 0.15),
 		active: shade(derived.primaryDark, 0.3),
@@ -118,7 +118,7 @@ export function renderNodeBbCss(doc: BrandDocument): string {
 		rgb: commaRgb(derived.primaryDarkRgb)
 	};
 
-	const lightRules = colourRules(['html:root'], light);
+	const lightRules = colorRules(['html:root'], light);
 	if (tokens.fontStack) {
 		// Bootstrap sets --bs-body-font-family on :root.
 		lightRules[0] = lightRules[0].replace(
@@ -127,7 +127,7 @@ export function renderNodeBbCss(doc: BrandDocument): string {
 		);
 	}
 
-	const darkRules = colourRules(
+	const darkRules = colorRules(
 		DARK_SKINS.map((skin) => `html:root body.skin-${skin}`),
 		dark
 	);
