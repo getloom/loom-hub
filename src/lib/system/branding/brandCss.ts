@@ -1,6 +1,6 @@
 import type { BrandDocument } from './brandTokens';
 
-// Only validated values reach this function: hex colours and an allowlisted font stack,
+// Only validated values reach this function: hex colors and an allowlisted font stack,
 // so nothing here can break out of a declaration.
 export function renderThemeCss(doc: BrandDocument): string {
 	const { tokens, derived } = doc;

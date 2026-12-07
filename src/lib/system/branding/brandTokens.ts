@@ -51,20 +51,20 @@ export const BRAND_FIELDS: Record<BrandTokenKey, BrandFieldConfig> = {
 		maxLength: 64
 	},
 	primary: {
-		label: 'Primary colour',
-		description: 'Main brand colour. Shades are derived from it.',
+		label: 'Primary color',
+		description: 'Main brand color. Shades are derived from it.',
 		kind: 'color',
 		required: true
 	},
 	primaryDark: {
-		label: 'Primary colour (dark mode)',
-		description: 'Optional. Defaults to the primary colour.',
+		label: 'Primary color (dark mode)',
+		description: 'Optional. Defaults to the primary color.',
 		kind: 'color',
 		required: false
 	},
 	accent: {
-		label: 'Accent colour',
-		description: 'Optional secondary colour.',
+		label: 'Accent color',
+		description: 'Optional secondary color.',
 		kind: 'color',
 		required: false
 	},
@@ -146,7 +146,7 @@ export type BrandValidation =
 	| { ok: true; tokens: BrandTokens }
 	| { ok: false; fields: BrandFieldErrors };
 
-const HEX_COLOUR = /^#[0-9a-f]{6}$/i;
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 // Inserted into CSS: no ; { } < \ ( ) so the value cannot break out of the declaration.
 const FONT_STACK = /^[A-Za-z0-9 ,'"._-]+$/;
 // eslint-disable-next-line no-control-regex
@@ -198,8 +198,8 @@ export function validateBrandTokens(input: unknown): BrandValidation {
 			continue;
 		}
 		if (config.kind === 'color') {
-			if (!HEX_COLOUR.test(value)) {
-				fields[key] = `${config.label} must be a hex colour like #8200db`;
+			if (!HEX_COLOR.test(value)) {
+				fields[key] = `${config.label} must be a hex color like #8200db`;
 				continue;
 			}
 			tokens[key] = value.toLowerCase();

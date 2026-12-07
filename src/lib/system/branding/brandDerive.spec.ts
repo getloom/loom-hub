@@ -17,7 +17,7 @@ describe('hexToRgb / rgbToHex', () => {
 });
 
 describe('shade', () => {
-	it('returns the colour unchanged at 0', () => {
+	it('returns the color unchanged at 0', () => {
 		expect(shade('#8200db', 0)).toBe('#8200db');
 	});
 

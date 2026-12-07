@@ -6,7 +6,7 @@ const OS = 'html:root.skin-theme-clientpref-os';
 const BUTTON = '.cdx-button--action-progressive.cdx-button--weight-primary';
 
 // Targets MediaWiki 1.46 (Vector legacy and 2022) through Codex design tokens v2.5.1.
-// Only validated values reach this function: hex colours and an allowlisted font stack,
+// Only validated values reach this function: hex colors and an allowlisted font stack,
 // so nothing here can break out of a declaration. Never emit name, loginMessage, ssoLabel
 // or emailFromName.
 export function renderMediaWikiCss(doc: BrandDocument): string {
@@ -49,8 +49,8 @@ export function renderMediaWikiCss(doc: BrandDocument): string {
 	//   html.skin-theme-clientpref-night (0,1,1) and, inside a prefers-color-scheme media query,
 	//   html.skin-theme-clientpref-os (0,1,1). html:root (0,1,1) ties the dark selectors, so the
 	//   dark overrides use html:root.skin-theme-clientpref-night and -os (0,2,1).
-	// - --color-link* alias --color-progressive*, so overriding the latter recolours links.
-	// - Button text is set on html:root .cdx-button... (0,3,1) so a bright brand colour stays
+	// - --color-link* alias --color-progressive*, so overriding the latter recolors links.
+	// - Button text is set on html:root .cdx-button... (0,3,1) so a bright brand color stays
 	//   legible; the night and OS variants are (0,4,1).
 	// - Fonts are a LESS variable in Vector, not a custom property, hence the selectors.
 	const fontRule =

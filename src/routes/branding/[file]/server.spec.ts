@@ -31,12 +31,16 @@ describe('GET /branding/[file]', () => {
 		expect(await response.text()).toBe('icon');
 	});
 
-	it('redirects to the default favicon when there is no custom one', async () => {
+	it('serves the default favicon when there is no custom one', async () => {
+		const expected = await fs.readFile('src/lib/system/branding/defaults/favicon.ico');
+
 		const response = await get('favicon.ico');
 
-		expect(response.status).toBe(307);
-		expect(response.headers.get('Location')).toBe('/favicon.png');
+		expect(response.status).toBe(200);
+		expect(response.headers.get('Content-Type')).toBe('image/x-icon');
 		expect(response.headers.get('Cache-Control')).toBe('no-cache');
+		expect(response.headers.get('ETag')).toBeTruthy();
+		expect(Buffer.from(await response.arrayBuffer()).equals(expected)).toBe(true);
 	});
 
 	it('serves a custom logo', async () => {
@@ -49,12 +53,16 @@ describe('GET /branding/[file]', () => {
 		expect(await response.text()).toBe('logo');
 	});
 
-	it('redirects to the default logo when there is no custom one', async () => {
+	it('serves the default logo when there is no custom one', async () => {
+		const expected = await fs.readFile('src/lib/system/branding/defaults/logo.png');
+
 		const response = await get('logo.png');
 
-		expect(response.status).toBe(307);
-		expect(response.headers.get('Location')).toBe('/logo.png');
+		expect(response.status).toBe(200);
+		expect(response.headers.get('Content-Type')).toBe('image/png');
 		expect(response.headers.get('Cache-Control')).toBe('no-cache');
+		expect(response.headers.get('ETag')).toBeTruthy();
+		expect(Buffer.from(await response.arrayBuffer()).equals(expected)).toBe(true);
 	});
 
 	it.each(['unknown.png', 'constructor'])('returns 404 for %s', async (file) => {

@@ -45,8 +45,8 @@ describe('BrandTokensForm', () => {
 
 		await expect.element(page.getByText('Not set: using defaults')).toBeInTheDocument();
 		await expect.element(field('Name')).toHaveValue('Loom-Hub');
-		await expect.element(field('Primary colour')).toHaveValue('#8200db');
-		await expect.element(field('Accent colour')).toHaveValue('#ff6900');
+		await expect.element(field('Primary color')).toHaveValue('#8200db');
+		await expect.element(field('Accent color')).toHaveValue('#ff6900');
 		await expect.element(field('Font stack')).toHaveValue('');
 		await expect.element(saveButton()).not.toBeDisabled();
 		await expect.element(resetButton()).not.toBeDisabled();
@@ -68,10 +68,10 @@ describe('BrandTokensForm', () => {
 	it('shows an inline error and disables Save for an invalid hex', async () => {
 		render(BrandTokensForm, { brand: null });
 
-		await userEvent.fill(field('Primary colour'), '#zzz');
+		await userEvent.fill(field('Primary color'), '#zzz');
 
 		await expect
-			.element(page.getByText('Primary colour must be a hex colour like #8200db'))
+			.element(page.getByText('Primary color must be a hex color like #8200db'))
 			.toBeInTheDocument();
 		await expect.element(saveButton()).toBeDisabled();
 	});
@@ -87,13 +87,13 @@ describe('BrandTokensForm', () => {
 		await expect.element(saveButton()).toBeDisabled();
 	});
 
-	it('updates the hex field and preview from the colour picker', async () => {
+	it('updates the hex field and preview from the color picker', async () => {
 		render(BrandTokensForm, { brand: null });
-		const picker = page.getByLabelText('Primary colour picker');
+		const picker = page.getByLabelText('Primary color picker');
 
 		await userEvent.fill(picker, '#facc15');
 
-		await expect.element(field('Primary colour')).toHaveValue('#facc15');
+		await expect.element(field('Primary color')).toHaveValue('#facc15');
 		await expect
 			.element(page.getByTestId('brand-preview-light'))
 			.toHaveStyle({ backgroundColor: 'rgb(250, 204, 21)', color: 'rgb(0, 0, 0)' });
@@ -151,13 +151,13 @@ describe('BrandTokensForm', () => {
 		expect(invalidateAll).not.toHaveBeenCalled();
 	});
 
-	it('clears an optional colour', async () => {
+	it('clears an optional color', async () => {
 		render(BrandTokensForm, { brand: null });
 
-		await page.getByRole('button', { name: 'Clear Accent colour' }).click();
+		await page.getByRole('button', { name: 'Clear Accent color' }).click();
 
-		await expect.element(field('Accent colour')).toHaveValue('');
-		await expect.element(page.getByRole('button', { name: 'Clear Accent colour' })).toBeDisabled();
+		await expect.element(field('Accent color')).toHaveValue('');
+		await expect.element(page.getByRole('button', { name: 'Clear Accent color' })).toBeDisabled();
 	});
 
 	it('asks for confirmation, then resets with DELETE and refreshes', async () => {

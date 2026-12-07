@@ -46,20 +46,20 @@ describe('validateBrandTokens', () => {
 		expect(tokens.ssoLabel).toBeNull();
 	});
 
-	it('lowercases hex colours', () => {
+	it('lowercases hex colors', () => {
 		expect(valid({ ...DEFAULT_BRAND_TOKENS, primary: '#0F766E' }).primary).toBe('#0f766e');
 	});
 
-	it.each(['#abc', '8200db', '#8200dg', '#8200db0', 'red'])('rejects colour %s', (primary) => {
+	it.each(['#abc', '8200db', '#8200dg', '#8200db0', 'red'])('rejects color %s', (primary) => {
 		expect(fields({ ...DEFAULT_BRAND_TOKENS, primary }).primary).toBe(
-			'Primary colour must be a hex colour like #8200db'
+			'Primary color must be a hex color like #8200db'
 		);
 	});
 
 	it('requires name and primary', () => {
 		expect(fields({ name: ' ', primary: null })).toEqual({
 			name: 'Name is required',
-			primary: 'Primary colour is required'
+			primary: 'Primary color is required'
 		});
 	});
 
@@ -121,8 +121,8 @@ describe('validateBrandTokens', () => {
 			{
 				_form: 'Unknown field: extra',
 				name: 'Name is required',
-				primary: 'Primary colour must be a hex colour like #8200db',
-				accent: 'Accent colour must be text',
+				primary: 'Primary color must be a hex color like #8200db',
+				accent: 'Accent color must be text',
 				fontStack: 'Font stack may only contain font names, quotes, commas and spaces'
 			}
 		);
