@@ -1,6 +1,6 @@
 {
 	"name": "@getloom/branding",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Brand tokens and theme CSS shared by Loom apps",
 	"license": "MIT",
 	"type": "module",
