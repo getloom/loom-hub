@@ -15,6 +15,8 @@ npm run dev
 npm run dev -- --open
 ```
 
+The `@getloom/branding` package in `packages/branding` is built automatically by the npm scripts. After editing it, restart `npm run dev` (or run `npm run build:branding`).
+
 Make a copy of the .env.example file to have local env variables setup. The defaults should work with the docker-compose stack.
 
 Run

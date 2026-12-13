@@ -44,4 +44,5 @@ jobs:
       #     PGUSER: postgres
       - run: npx playwright install
       - run: npm run test
+      - run: npm run check -w @getloom/branding
       - run: npm run build

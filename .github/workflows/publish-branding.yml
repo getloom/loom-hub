@@ -1,0 +1,28 @@
+name: Publish @getloom/branding
+
+on:
+  push:
+    tags:
+      - 'branding-v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Check that the tag matches the package version
+        run: test "${GITHUB_REF_NAME#branding-v}" = "$(node -p "require('./packages/branding/package.json').version")"
+      - run: npm run check -w @getloom/branding
+      - run: npm run build -w @getloom/branding
+      - run: npx vitest --run --project branding
+      - run: npm publish -w @getloom/branding
