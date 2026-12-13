@@ -71,6 +71,7 @@ describe('/+page.svelte', () => {
 	it('renders a heading', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -89,6 +90,7 @@ describe('/+page.svelte', () => {
 	it('renders post titles', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -106,6 +108,7 @@ describe('/+page.svelte', () => {
 	it('renders an empty state with no posts', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -123,6 +126,7 @@ describe('/+page.svelte', () => {
 	it('does not show the Add button for non-admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -142,6 +146,7 @@ describe('/+page.svelte', () => {
 	it('shows the Add button for admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -159,6 +164,7 @@ describe('/+page.svelte', () => {
 	it('opens the create dialog when Add is clicked', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -179,6 +185,7 @@ describe('/+page.svelte', () => {
 	it('confirm add button is disabled until a title is entered', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -204,6 +211,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -244,6 +252,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -267,6 +276,7 @@ describe('/+page.svelte', () => {
 	it('cancel closes the dialog without creating a post', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -289,6 +299,7 @@ describe('/+page.svelte', () => {
 	it('does not show the Delete button for non-admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -308,6 +319,7 @@ describe('/+page.svelte', () => {
 	it('shows the Delete button for admins and opens the confirmation dialog', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -330,6 +342,7 @@ describe('/+page.svelte', () => {
 	it('confirm delete button is disabled until DELETE is typed exactly', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -358,6 +371,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -388,6 +402,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -411,6 +426,7 @@ describe('/+page.svelte', () => {
 	it('cancel closes the delete dialog without deleting the post', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -435,6 +451,7 @@ describe('/+page.svelte', () => {
 	it('does not show the Edit button for non-admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -454,6 +471,7 @@ describe('/+page.svelte', () => {
 	it('shows the Edit button for admins and opens the dialog pre-filled', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -479,6 +497,7 @@ describe('/+page.svelte', () => {
 	it('confirm button in edit mode reads Save', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -502,6 +521,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -542,6 +562,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -565,6 +586,7 @@ describe('/+page.svelte', () => {
 	it('cancel from edit mode closes the dialog without leaking values into Add', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -592,6 +614,7 @@ describe('/+page.svelte', () => {
 	it('renders an empty state with no MOTD post', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -609,6 +632,7 @@ describe('/+page.svelte', () => {
 	it('renders the MOTD post title when present', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -626,6 +650,7 @@ describe('/+page.svelte', () => {
 	it('editing an existing MOTD post opens the dialog titled Edit MOTD', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -646,6 +671,7 @@ describe('/+page.svelte', () => {
 	it('disables the Title field and hides Link/Image fields when editing the MOTD post', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -667,6 +693,7 @@ describe('/+page.svelte', () => {
 	it('does not show the Delete button for the MOTD post, even for admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -686,6 +713,7 @@ describe('/+page.svelte', () => {
 	it('renders a Quicklinks heading', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -704,6 +732,7 @@ describe('/+page.svelte', () => {
 	it('renders quicklink post titles', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -721,6 +750,7 @@ describe('/+page.svelte', () => {
 	it('renders the whole quicklink tile as a link to the post link, with no separate Read more link', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -742,6 +772,7 @@ describe('/+page.svelte', () => {
 	it('does not render a link for a quicklink post with no link', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -759,6 +790,7 @@ describe('/+page.svelte', () => {
 	it('clicking Edit on a quicklink tile with a link opens the dialog instead of navigating', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -778,6 +810,7 @@ describe('/+page.svelte', () => {
 	it('renders an empty state with no quicklinks', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -795,6 +828,7 @@ describe('/+page.svelte', () => {
 	it('does not show the Add button for quicklinks for non-admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -814,6 +848,7 @@ describe('/+page.svelte', () => {
 	it('shows the Add button for quicklinks for admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -833,6 +868,7 @@ describe('/+page.svelte', () => {
 	it('opens the create dialog titled Add quicklink post when Add is clicked', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -857,6 +893,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -897,6 +934,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -932,6 +970,7 @@ describe('/+page.svelte', () => {
 	it('shows the Edit button for quicklink posts and opens the dialog pre-filled', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -962,6 +1001,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -993,6 +1033,7 @@ describe('/+page.svelte', () => {
 	it('renders the Quotes heading and an empty state with no quotes', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -1011,6 +1052,7 @@ describe('/+page.svelte', () => {
 	it('renders the quote body and author', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -1031,6 +1073,7 @@ describe('/+page.svelte', () => {
 	it('does not show the Add button for quotes for non-admins', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -1050,6 +1093,7 @@ describe('/+page.svelte', () => {
 	it('opens the quote dialog with Author, Quote and Link fields and no image field', async () => {
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,
@@ -1076,6 +1120,7 @@ describe('/+page.svelte', () => {
 
 		render(Page, {
 			data: {
+				title: 'Home',
 				isAuthenticated: true,
 				logoVersion: null,
 				brand: null,

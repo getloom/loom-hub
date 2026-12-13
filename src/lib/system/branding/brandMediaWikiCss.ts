@@ -85,7 +85,7 @@ export function renderMediaWikiCss(doc: BrandDocument): string {
 		fontRule,
 		''
 	]
-		.filter((part) => part !== null && part !== false && part !== undefined && part !== '')
+		.filter(Boolean)
 		.join('\n\n')
 		.concat('\n');
 }
