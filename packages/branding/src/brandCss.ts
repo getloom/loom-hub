@@ -1,4 +1,4 @@
-import type { BrandDocument } from './brandTokens';
+import type { BrandDocument } from './brandTokens.js';
 
 // Only validated values reach this function: hex colors and an allowlisted font stack,
 // so nothing here can break out of a declaration.

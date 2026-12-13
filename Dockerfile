@@ -3,6 +3,7 @@ ARG NODE_VERSION=24.22.2
 FROM node:${NODE_VERSION}-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
+COPY packages/branding/package.json packages/branding/
 RUN npm ci
 COPY . .
 RUN npm run build

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { brandTokensToSettings, DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
+import { DEFAULT_BRAND_TOKENS } from '@getloom/branding';
+import { brandTokensToSettings } from '$lib/system/branding/brandSettings';
 import { SettingsService } from '$lib/system/settings/settingsService.server';
 
 //TODO replace with a proper logger system

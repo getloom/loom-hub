@@ -3,19 +3,28 @@
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
+	"workspaces": [
+		"packages/*"
+	],
 	"engines": {
 		"node": ">=24.22.1 <25"
 	},
 	"scripts": {
+		"build:branding": "npm run build -w @getloom/branding",
+		"predev": "npm run build:branding",
 		"dev": "vite dev",
+		"prebuild": "npm run build:branding",
 		"build": "vite build",
 		"build:image": "docker build -t loom-hub .",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"precheck": "npm run build:branding",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && npm run check -w @getloom/branding",
+		"precheck:watch": "npm run build:branding",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
+		"pretest:unit": "npm run build:branding",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
 		"db:destroy": "tsx scripts/db/tasks.ts destroy",
@@ -25,6 +34,7 @@
 	"devDependencies": {
 		"@eslint/compat": "^1.4.0",
 		"@eslint/js": "^9.39.1",
+		"@getloom/branding": "*",
 		"@iconify-json/mdi": "^1.2.3",
 		"@sveltejs/adapter-node": "^5.4.0",
 		"@sveltejs/kit": "^2.48.5",

@@ -51,6 +51,8 @@ The changes apply on the next page load, with no rebuild or restart.
 
 The filenames and URLs below are stable. All URLs are public, with no sign-in needed.
 
+JavaScript and TypeScript consumers should use the [`@getloom/branding`](../packages/branding/README.md) package to parse `brand.json` and render theme CSS.
+
 | Consumer location | Logo                                     | Favicon                                     | Brand tokens                               |
 | ----------------- | ---------------------------------------- | ------------------------------------------- | ------------------------------------------ |
 | Over HTTPS        | `https://hub.<domain>/branding/logo.png` | `https://hub.<domain>/branding/favicon.ico` | `https://hub.<domain>/branding/brand.json` |
@@ -100,7 +102,7 @@ Over HTTPS, responses carry an `ETag` and `Cache-Control: no-cache`, so clients 
 }
 ```
 
-- `schemaVersion` is `1`. A breaking change will bump it; consumers must check it and ignore versions they don't know.
+- `schemaVersion` is `1`. A breaking change will bump it; consumers must check it and ignore versions they don't know. Adding a token is not a breaking change, so consumers must ignore keys they don't know.
 - `updatedAt` is when the brand was last saved (or first seeded at boot), in ISO 8601.
 - Every key under `tokens` is always present. A token that isn't set is `null`, so a shell adapter can use `jq -r '.tokens.loginMessage // empty'`.
 - `derived` is computed by the hub from the tokens, and is recomputed every time the file is served, so consumers never need to compute it themselves:

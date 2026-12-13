@@ -1,4 +1,4 @@
-import type { BrandDocument } from './brandTokens';
+import type { BrandDocument } from '@getloom/branding';
 import { BrandService } from './brandService.server';
 
 /**

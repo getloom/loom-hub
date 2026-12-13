@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { renderThemeCss } from './brandCss';
-import { deriveBrand } from './brandDerive';
+import { renderThemeCss } from './brandCss.js';
+import { deriveBrand } from './brandDerive.js';
 import {
 	BRAND_SCHEMA_VERSION,
 	DEFAULT_BRAND_TOKENS,
 	type BrandDocument,
 	type BrandTokens
-} from './brandTokens';
+} from './brandTokens.js';
 
 function doc(tokens: BrandTokens): BrandDocument {
 	return {

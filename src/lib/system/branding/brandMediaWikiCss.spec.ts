@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { renderMediaWikiCss } from './brandMediaWikiCss';
-import { deriveBrand } from './brandDerive';
 import {
+	deriveBrand,
 	BRAND_SCHEMA_VERSION,
 	DEFAULT_BRAND_TOKENS,
 	type BrandDocument,
 	type BrandTokens
-} from './brandTokens';
+} from '@getloom/branding';
 
 function doc(tokens: BrandTokens): BrandDocument {
 	return {

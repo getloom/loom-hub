@@ -1,18 +1,16 @@
 import { getSql } from '$lib/db/postgres.server';
 import { SettingsRepo } from '$lib/system/settings/settingsRepo';
 import type { Error, Result } from './brandingService.server';
-import { deriveBrand } from './brandDerive';
 import {
+	deriveBrand,
 	BRAND_SCHEMA_VERSION,
-	BRAND_SETTING_PREFIX,
 	BRAND_TOKEN_KEYS,
 	DEFAULT_BRAND_TOKENS,
-	brandSettingKey,
-	brandTokensToSettings,
 	validateBrandTokens,
 	type BrandDocument,
 	type BrandFieldErrors
-} from './brandTokens';
+} from '@getloom/branding';
+import { BRAND_SETTING_PREFIX, brandSettingKey, brandTokensToSettings } from './brandSettings';
 
 export interface BrandRead {
 	doc: BrandDocument;

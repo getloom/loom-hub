@@ -1,8 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import sinon from 'sinon';
 import type { RequestEvent } from '@sveltejs/kit';
-import { DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
-import { deriveBrand } from '$lib/system/branding/brandDerive';
+import { DEFAULT_BRAND_TOKENS, deriveBrand } from '@getloom/branding';
 import { BrandService } from '$lib/system/branding/brandService.server';
 import { GET } from './+server';
 import { GET as getThemeCss } from '../theme.css/+server';

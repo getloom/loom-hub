@@ -1,5 +1,4 @@
-import type { BrandDocument } from './brandTokens';
-import { contrastText, shade } from './brandDerive';
+import { type BrandDocument, contrastText, shade } from '@getloom/branding';
 
 const LIGHT = 'html.login-pf:not(.pf-v5-theme-dark)';
 const DARK = 'html.login-pf.pf-v5-theme-dark';

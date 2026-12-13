@@ -2,8 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import sinon from 'sinon';
 import type { RequestEvent } from '@sveltejs/kit';
 import { BrandService } from '$lib/system/branding/brandService.server';
-import { deriveBrand } from '$lib/system/branding/brandDerive';
-import { DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
+import { deriveBrand, DEFAULT_BRAND_TOKENS } from '@getloom/branding';
 import { GET, PUT, DELETE } from './+server';
 
 function brandRead(tokens = DEFAULT_BRAND_TOKENS) {

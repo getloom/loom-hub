@@ -1,5 +1,4 @@
-import type { BrandDocument } from './brandTokens';
-import { shade } from './brandDerive';
+import { type BrandDocument, shade } from '@getloom/branding';
 
 const NIGHT = 'html:root.skin-theme-clientpref-night';
 const OS = 'html:root.skin-theme-clientpref-os';
@@ -85,7 +84,7 @@ export function renderMediaWikiCss(doc: BrandDocument): string {
 		fontRule,
 		''
 	]
-		.filter((part) => part !== null && part !== false && part !== undefined && part !== '')
+		.filter(Boolean)
 		.join('\n\n')
 		.concat('\n');
 }

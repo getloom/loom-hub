@@ -1,4 +1,4 @@
-import type { BrandDerived, BrandTokens } from './brandTokens';
+import type { BrandDerived, BrandTokens } from './brandTokens.js';
 
 type Rgb = [number, number, number];
 

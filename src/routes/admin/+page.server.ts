@@ -3,7 +3,7 @@ import { requireRole, ADMIN_ROLES } from '$lib/system/auth/roles.server';
 import type { InvitationWithUsernames } from '$lib/system/invitations/invitationsService';
 import type { Setting } from '$lib/system/settings/settingsService';
 import type { BrandingStatus } from '$lib/system/branding/brandingAssets';
-import type { BrandDocument } from '$lib/system/branding/brandTokens';
+import type { BrandDocument } from '@getloom/branding';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {

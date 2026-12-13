@@ -2,12 +2,12 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import BrandTokensForm from './BrandTokensForm.svelte';
-import { deriveBrand } from '$lib/system/branding/brandDerive';
 import {
+	deriveBrand,
 	DEFAULT_BRAND_TOKENS,
 	type BrandDocument,
 	type BrandTokens
-} from '$lib/system/branding/brandTokens';
+} from '@getloom/branding';
 
 const invalidateAll = vi.fn();
 
