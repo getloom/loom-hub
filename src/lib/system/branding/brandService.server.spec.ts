@@ -3,8 +3,8 @@ import sinon from 'sinon';
 import type { SettingsRepo } from '$lib/system/settings/settingsRepo';
 import type { Setting } from '$lib/system/settings/settingsService';
 import { BrandService } from './brandService.server';
-import { deriveBrand } from './brandDerive';
-import { DEFAULT_BRAND_TOKENS, brandTokensToSettings } from './brandTokens';
+import { deriveBrand, DEFAULT_BRAND_TOKENS } from '@getloom/branding';
+import { brandTokensToSettings } from './brandSettings';
 
 const t0 = new Date('2026-12-01T00:00:00.000Z');
 const t1 = new Date('2026-12-03T21:00:00.000Z');

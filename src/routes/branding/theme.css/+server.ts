@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { renderThemeCss } from '$lib/system/branding/brandCss';
+import { renderThemeCss } from '@getloom/branding';
 import { serveBrand } from '$lib/system/branding/brandResponse.server';
 
 export async function GET({ request }: RequestEvent) {

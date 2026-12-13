@@ -1,5 +1,4 @@
-import type { BrandDocument } from './brandTokens';
-import { hexToRgb, shade } from './brandDerive';
+import { type BrandDocument, hexToRgb, shade } from '@getloom/branding';
 
 // Targets NodeBB 4.15 (nodebb-theme-harmony 3.2.3, Bootstrap 5.3.8) only.
 // Only validated values reach this function: hex colors and an allowlisted font stack,

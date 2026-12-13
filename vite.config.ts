@@ -6,6 +6,8 @@ import Icons from 'unplugin-icons/vite';
 
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit(), Icons({ compiler: 'svelte' })],
+	// The workspace package resolves to packages/branding/dist, outside SvelteKit's allow list.
+	server: { fs: { allow: ['packages/branding/dist'] } },
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
@@ -29,6 +31,14 @@ export default defineConfig({
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}'],
 					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+				}
+			},
+			{
+				extends: './vite.config.ts',
+				test: {
+					name: 'branding',
+					environment: 'node',
+					include: ['packages/branding/src/**/*.spec.ts']
 				}
 			}
 		]

@@ -2,8 +2,8 @@
 	import { untrack } from 'svelte';
 	import { Button, Dialog, TextField } from 'svelte-ux';
 	import { invalidateAll } from '$app/navigation';
-	import { deriveBrand } from '$lib/system/branding/brandDerive';
 	import {
+		deriveBrand,
 		BRAND_FIELDS,
 		BRAND_TOKEN_KEYS,
 		DEFAULT_BRAND_TOKENS,
@@ -12,7 +12,7 @@
 		type BrandFieldErrors,
 		type BrandTokenKey,
 		type BrandTokens
-	} from '$lib/system/branding/brandTokens';
+	} from '@getloom/branding';
 
 	let { brand, loadError = null }: { brand: BrandDocument | null; loadError?: string | null } =
 		$props();

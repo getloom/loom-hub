@@ -2,9 +2,12 @@
 // (which imports the layerstack theme), not just the generated text.
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import '../../../routes/layout.css';
-import { renderThemeCss } from './brandCss';
-import { deriveBrand } from './brandDerive';
-import { DEFAULT_BRAND_TOKENS, type BrandTokens } from './brandTokens';
+import {
+	renderThemeCss,
+	deriveBrand,
+	DEFAULT_BRAND_TOKENS,
+	type BrandTokens
+} from '@getloom/branding';
 
 const tokens: BrandTokens = {
 	...DEFAULT_BRAND_TOKENS,

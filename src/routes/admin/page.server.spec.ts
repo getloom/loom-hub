@@ -2,8 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { InvitationWithUsernames } from '$lib/system/invitations/invitationsService';
 import type { Setting } from '$lib/system/settings/settingsService';
 import type { BrandingStatus } from '$lib/system/branding/brandingAssets';
-import { DEFAULT_BRAND_TOKENS, type BrandDocument } from '$lib/system/branding/brandTokens';
-import { deriveBrand } from '$lib/system/branding/brandDerive';
+import { DEFAULT_BRAND_TOKENS, type BrandDocument, deriveBrand } from '@getloom/branding';
 import type { PageServerLoad } from './$types';
 
 const { load } = await import('./+page.server');

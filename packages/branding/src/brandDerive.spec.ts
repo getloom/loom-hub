@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { contrastText, deriveBrand, hexToRgb, rgbToHex, shade } from './brandDerive';
-import { DEFAULT_BRAND_TOKENS } from './brandTokens';
+import { contrastText, deriveBrand, hexToRgb, rgbToHex, shade } from './brandDerive.js';
+import { DEFAULT_BRAND_TOKENS } from './brandTokens.js';
 
 describe('hexToRgb / rgbToHex', () => {
 	it.each(['#000000', '#ffffff', '#8200db', '#ff6900', '#0f766e'])('round-trips %s', (hex) => {

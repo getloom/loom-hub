@@ -9,7 +9,7 @@ import {
 	loadSettingsConfigOverrides,
 	applyDefaultSettings
 } from './settingsConfig.server';
-import { BRAND_TOKEN_KEYS, DEFAULT_BRAND_TOKENS } from '$lib/system/branding/brandTokens';
+import { BRAND_TOKEN_KEYS, DEFAULT_BRAND_TOKENS } from '@getloom/branding';
 
 let dir: string | undefined;
 

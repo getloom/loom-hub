@@ -1,0 +1,30 @@
+{
+	"name": "@getloom/branding",
+	"version": "0.1.0",
+	"description": "Brand tokens and theme CSS shared by Loom apps",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/getloom/loom-hub.git",
+		"directory": "packages/branding"
+	},
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json",
+		"check": "tsc -p tsconfig.json",
+		"prepublishOnly": "npm run build"
+	}
+}
